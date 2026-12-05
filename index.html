@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transportasi Online vs Kendaraan Pribadi – Mahasiswa FTUI 2026</title>
+<style>
+:root { --color-fg:#1b1b1a; --color-fg-muted:#62625e; --color-bg:#ffffff; --color-panel:#f7f7f4; --color-border-line:#e2e1dc; --color-ok:#1e7a3c; --color-warn:#b26b00; --color-bad:#c0392b;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  --cds-font-size-caption:12px; --cds-font-size-body:14px; --cds-font-size-heading:17px; --cds-font-size-title:26px; --cds-font-weight-medium:600;
+  --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:12px; --cds-gap-lg:20px; --cds-gap-xl:36px; --cds-pad-xs:4px; --cds-pad-sm:8px; --cds-pad-md:12px; --cds-pad-lg:18px; --cds-pad-xl:28px; --cds-radius:10px;
+  --cds-chart-muted:#b7b7b2; --cds-chart-status-critical:#c0392b; --cds-chart-grid:#ecebe7; --cds-chart-axis:#c9c8c2; --cds-chart-reference:#8c8c86;
+  --cds-surface-popover:#ffffff; --cds-border:#dddcd6; --cds-shadow-popover:0 4px 16px rgba(0,0,0,.12); --cds-text-secondary:#62625e; }
+@media (prefers-color-scheme: dark) { :root { --color-fg:#ecebe6; --color-fg-muted:#a3a29c; --color-bg:#1c1c1b; --color-panel:#262624; --color-border-line:#3a3a37; --color-ok:#6fcf8e;
+  --cds-chart-grid:#2f2f2c; --cds-chart-axis:#4a4a46; --cds-surface-popover:#2a2a28; --cds-border:#44443f; --cds-text-secondary:#a3a29c; } }
+html { background: var(--color-bg); } body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+.dash-select { font: inherit; font-size: 13px; color: var(--color-fg); background-color: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 5px 8px; }
+.dash-skeleton { color: transparent; background: var(--color-border-line); border-radius: 4px; }
+.foot { margin-top: 40px; font-size: 12px; color: var(--color-fg-muted); }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+<style>
+.tp { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.tp-hero { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.tp-kicker { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .08em; margin: 0; }
+.tp-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.1; margin: 0; max-width: 24ch; }
+.tp-lead { font-size: var(--cds-font-size-heading); line-height: 1.55; margin: 0; max-width: 70ch; }
+.tp-lead b, .st-p b { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+.st-bar { position: sticky; top: 0; z-index: 3; background: var(--color-bg); border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-sm) 0; display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-lg); align-items: center; justify-content: space-between; }
+.st-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.st-nav a { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-decoration: none; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 5px 12px; background: var(--color-panel); }
+.st-nav a:hover { color: var(--color-fg); border-color: var(--color-fg-muted); }
+.tp-ctl { display: flex; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.st-chap { display: flex; flex-direction: column; gap: var(--cds-gap-lg); scroll-margin-top: 70px; }
+.st-chap-h { display: flex; flex-direction: column; gap: 4px; border-top: 2px solid var(--color-fg); padding-top: var(--cds-pad-md); }
+.st-num { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+.tp-h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.st-sub { display: flex; flex-direction: column; gap: var(--cds-gap-md); scroll-margin-top: 70px; }
+.tp-h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.st-p { margin: 0; line-height: 1.7; max-width: 74ch; }
+.st-list { margin: 0; padding-left: 20px; line-height: 1.7; max-width: 74ch; } .st-list li { margin-bottom: 6px; }
+.tp-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; line-height: 1.5; }
+.st-callout { border-left: 3px solid var(--color-fg); background: var(--color-panel); padding: var(--cds-pad-md) var(--cds-pad-lg); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; line-height: 1.6; max-width: 80ch; }
+.tp-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: var(--cds-gap-lg); }
+.tp-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--cds-gap-lg); }
+.tp-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.tp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: var(--cds-gap-md); }
+.tp-kpi-l { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+.tp-kpi-v { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 0; line-height: 1.15; }
+.tp-kpi-s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; } .tp-kpi-s b { color: var(--color-fg); }
+.tp-ch { position: relative; min-height: 240px; width: 100%; } .tp-ch-sm { min-height: 140px; }
+.tp-svg { display: block; overflow: visible; }
+.tp-axis text, .tp-axlab { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.tp-axis path, .tp-axis line { stroke: var(--cds-chart-axis); } .tp-grid line { stroke: var(--cds-chart-grid); } .tp-grid path { display: none; }
+.tp-ref { stroke: var(--cds-chart-reference); stroke-dasharray: 4 3; stroke-width: 1.5; } .tp-ref-bad { stroke: var(--cds-chart-status-critical); }
+.tp-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: 6px; }
+.tp-legend span { display: inline-flex; align-items: center; gap: 6px; } .tp-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; } .tp-sw-line { height: 3px; width: 14px; }
+.tp-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 6px 9px; font-size: 12px; color: var(--cds-text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tp-tip-h { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.tp-tw { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); max-height: 520px; overflow-y: auto; }
+.tp-t { border-collapse: collapse; width: 100%; font-size: 13px; }
+.tp-t th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.tp-t td { padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.tp-t td.tp-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .tp-t th[data-n] { text-align: right; }
+.tp-t td.tp-flag { color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
+.tp-tr-head td { background: var(--color-panel); font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+.tp-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; }
+.st-steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--cds-gap-sm); }
+.st-steps li { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); font-size: 13px; line-height: 1.5; }
+.st-steps li::before { counter-increment: s; content: "Langkah " counter(s); display: block; font-size: 11px; color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+@media print { .st-bar { position: static; } .st-nav, .tp-ctl select { display: none; } .st-chap + .st-chap { break-before: page; } .tp-tw { max-height: none; overflow: visible; } }
+</style>
+
+<div class="tp">
+  <header class="tp-hero" id="judul">
+    <p class="tp-kicker">Tugas Project Kelompok Statistik &amp; Probabilitas · Mahasiswa FTUI 2026</p>
+    <h1 class="tp-title">Transportasi Online vs Kendaraan Pribadi: Mana yang Lebih Hemat dan Lebih Cepat?</h1>
+    <p class="tp-lead" id="kalimat-utama">Dari <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="semua" data-where="id=biaya|n" data-fmt="int">—</b> mahasiswa FTUI, median biaya sekali jalan transportasi online <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=biaya|median" data-fmt="rp">—</b> dibanding <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=biaya|median" data-fmt="rp">—</b> untuk kendaraan pribadi, dan perbedaan rata-ratanya <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="status" data-where="id=biaya2" data-fmt="text">—</b>. Untuk waktu tempuh, perbedaannya <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="status" data-where="id=waktu2" data-fmt="text">—</b>.</p>
+  </header>
+
+  <div class="st-bar">
+    <nav class="st-nav" aria-label="Daftar isi">
+      <a href="#bab1">I Pendahuluan</a><a href="#bab2">II Deskriptif</a><a href="#s31">III.1 Estimasi</a><a href="#s33">III.2 Uji hipotesis</a><a href="#s34">III.3 Korelasi</a><a href="#s35">III.4 Regresi</a><a href="#bab4">IV Kesimpulan</a><a href="#lampiran">Lampiran</a>
+    </nav>
+    <label class="tp-ctl">Taraf signifikansi α
+      <select class="dash-select tp-param" data-param="alpha" aria-label="Taraf signifikansi"><option value="0.01">0,01 (99%)</option><option value="0.05">0,05 (95%)</option><option value="0.1">0,10 (90%)</option></select>
+    </label>
+  </div>
+
+  <!-- ================= BAB I ================= -->
+  <section class="st-chap" id="bab1">
+    <div class="st-chap-h"><p class="st-num">Bab I</p><h2 class="tp-h2">Pendahuluan</h2></div>
+    <p class="st-p">Setiap hari mahasiswa FTUI harus memilih cara ke kampus: naik kendaraan sendiri, atau memesan ojek/taksi online. Keduanya punya ongkos dan waktu tempuh yang berbeda. Kajian ini mengumpulkan data primer dari mahasiswa untuk menjawab pertanyaan sederhana yang sering diperdebatkan: <em>moda mana yang sebenarnya lebih hemat, dan apakah memang lebih cepat?</em></p>
+    <div class="tp-grid2">
+      <div class="tp-card" id="rumusan"><h3 class="tp-h3">Rumusan masalah</h3>
+        <ol class="st-list"><li>Bagaimana gambaran biaya, waktu tempuh, dan jarak perjalanan mahasiswa FTUI ke kampus?</li><li>Berapa estimasi rata-rata biaya dan waktu tempuh populasi mahasiswa FTUI untuk tiap moda?</li><li>Apakah rata-rata biaya dan waktu tempuh transportasi online berbeda dengan kendaraan pribadi?</li><li>Bagaimana hubungan jarak dengan biaya dan waktu tempuh?</li></ol></div>
+      <div class="tp-card" id="variabel"><h3 class="tp-h3">Populasi, sampel, dan variabel</h3>
+        <p class="st-p">Populasi: mahasiswa aktif FTUI 2026. Sampel valid: <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="semua" data-where="id=biaya|n" data-fmt="int">—</b> responden (Pribadi <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=biaya|n" data-fmt="int">—</b>, Online <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=biaya|n" data-fmt="int">—</b>) dari survei Google Form.</p>
+        <div class="tp-tw"><table class="tp-t"><thead><tr><th>Variabel</th><th>Jenis data</th><th>Satuan</th></tr></thead><tbody>
+          <tr><td>Jarak tempuh ke FTUI</td><td>Kuantitatif kontinu</td><td>km</td></tr><tr><td>Waktu tempuh total</td><td>Kuantitatif kontinu</td><td>menit</td></tr>
+          <tr><td>Biaya sekali jalan (operasional / tarif)</td><td>Kuantitatif kontinu</td><td>Rupiah</td></tr><tr><td>Frekuensi ke kampus</td><td>Kuantitatif diskrit</td><td>hari/minggu</td></tr>
+          <tr><td>Kelompok transportasi, moda, tempat tinggal, alasan</td><td>Kategorik</td><td>—</td></tr><tr><td>Penilaian efisiensi (L1–L3)</td><td>Ordinal (Likert 1–5)</td><td>skor</td></tr></tbody></table></div></div>
+    </div>
+  </section>
+
+  <!-- ================= BAB II ================= -->
+  <section class="st-chap" id="bab2">
+    <div class="st-chap-h"><p class="st-num">Bab II</p><h2 class="tp-h2">Statistik deskriptif: apa kata datanya?</h2></div>
+
+    <div class="st-sub" id="s21"><h3 class="tp-h3">2.1 Siapa respondennya?</h3>
+      <p class="st-p">Sebanyak <b class="dash-skeleton" data-draw="val" data-source="kat" data-field="pribadi" data-where="id=kelompok|Pribadi" data-fmt="int">—</b> responden mengisi bagian kendaraan pribadi dan <b class="dash-skeleton" data-draw="val" data-source="kat" data-field="online" data-where="id=kelompok|Online" data-fmt="int">—</b> responden mengisi bagian transportasi online. Pola tempat tinggal sudah memberi petunjuk awal: responden yang tinggal di rumah orang tua di luar Depok berjumlah <b class="dash-skeleton" data-draw="val" data-source="kat" data-field="semua" data-where="id=tt|Rumah (Luar Depok)" data-fmt="int">—</b> orang, dan <b class="dash-skeleton" data-draw="val" data-source="kat" data-field="pribadi" data-where="id=tt|Rumah (Luar Depok)" data-fmt="int">—</b> di antaranya memakai kendaraan pribadi.</p>
+      <div class="tp-card" id="kat-card"><div class="tp-row"><label class="tp-ctl">Tampilkan
+        <select class="dash-select tp-param" data-param="vkat" aria-label="Variabel kategorik"><option value="tt">Tempat tinggal</option><option value="moda">Moda utama</option><option value="alasan">Alasan memilih moda</option><option value="kelompok">Kelompok transportasi</option><option value="jk">Jenis kelamin</option><option value="angkatan">Angkatan</option><option value="dept">Departemen</option></select></label></div>
+        <div class="tp-grid2"><div class="tp-ch dash-skeleton" data-draw="ch-kat" data-source="kat"></div>
+          <div class="tp-tw"><table class="tp-t" data-source="kat" data-row-key="id" data-filter="var" data-param="vkat"><thead><tr><th data-field="kategori">Kategori</th><th data-field="semua" data-fmt="int" data-n>f</th><th data-field="persen" data-fmt="pct" data-n>%</th><th data-field="pribadi" data-fmt="int" data-n>Pribadi</th><th data-field="online" data-fmt="int" data-n>Online</th></tr></thead><tbody data-draw="tbl"></tbody></table></div></div></div>
+      <div class="tp-card" id="likert-card"><h3 class="tp-h3">Bagaimana mereka menilai moda masing-masing?</h3><p class="tp-note">Skala 1 (sangat tidak setuju, merah) sampai 5 (sangat setuju, biru).</p><div class="tp-ch dash-skeleton" data-draw="ch-likert" data-source="likert"></div></div>
+    </div>
+
+    <div class="st-sub" id="s22"><h3 class="tp-h3">2.2 Ukuran pemusatan dan penyebaran (data tunggal)</h3>
+      <p class="st-p">Rata-rata biaya sekali jalan kendaraan pribadi <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=biaya|mean" data-fmt="rp">—</b> (median <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=biaya|median" data-fmt="rp">—</b>), sedangkan transportasi online <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=biaya|mean" data-fmt="rp">—</b> (median <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=biaya|median" data-fmt="rp">—</b>). Mean jauh di atas median karena ada sebagian kecil responden dengan biaya sangat tinggi; koefisien variasi biaya mencapai <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="semua" data-where="id=biaya|cv" data-fmt="pct">—</b>. Sebaliknya, median waktu tempuh hanya <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=waktu|median" data-fmt="n1">—</b> menit (Pribadi) dan <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=waktu|median" data-fmt="n1">—</b> menit (Online), padahal median jarak pengguna kendaraan pribadi <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=jarak|median" data-fmt="n1">—</b> km dan pengguna online <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=jarak|median" data-fmt="n1">—</b> km.</p>
+      <div class="tp-kpis">
+        <div class="tp-card" id="k-biaya"><p class="tp-kpi-l">Median biaya – Online</p><p class="tp-kpi-v dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=biaya|median" data-fmt="rp">—</p><p class="tp-kpi-s">Pribadi <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=biaya|median" data-fmt="rp">—</b></p></div>
+        <div class="tp-card" id="k-waktu"><p class="tp-kpi-l">Median waktu – Online (menit)</p><p class="tp-kpi-v dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=waktu|median" data-fmt="n1">—</p><p class="tp-kpi-s">Pribadi <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=waktu|median" data-fmt="n1">—</b></p></div>
+        <div class="tp-card" id="k-jarak"><p class="tp-kpi-l">Median jarak – Online (km)</p><p class="tp-kpi-v dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=jarak|median" data-fmt="n1">—</p><p class="tp-kpi-s">Pribadi <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=jarak|median" data-fmt="n1">—</b></p></div>
+        <div class="tp-card" id="k-sd"><p class="tp-kpi-l">Simpangan baku biaya – Online</p><p class="tp-kpi-v dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=biaya|sds" data-fmt="rp">—</p><p class="tp-kpi-s">Pribadi <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=biaya|sds" data-fmt="rp">—</b></p></div>
+      </div>
+      <div class="tp-grid2">
+        <div class="tp-card" id="box-biaya"><h3 class="tp-h3">Sebaran biaya sekali jalan</h3><p class="tp-note">Kotak = Q1–Q3, garis tebal = median, ✕ = rata-rata, lingkaran = pencilan.</p><div class="tp-ch dash-skeleton" data-draw="ch-box" data-var="biaya" data-source="data"></div></div>
+        <div class="tp-card" id="box-waktu"><h3 class="tp-h3">Sebaran waktu tempuh</h3><p class="tp-note">Kotak = Q1–Q3, garis tebal = median, ✕ = rata-rata, lingkaran = pencilan.</p><div class="tp-ch dash-skeleton" data-draw="ch-box" data-var="waktu" data-source="data"></div></div>
+      </div>
+      <div class="tp-card" id="desk-tabel"><div class="tp-row"><h3 class="tp-h3">Tabel lengkap data tunggal</h3><label class="tp-ctl">Variabel
+        <select class="dash-select tp-param" data-param="vdesk" aria-label="Variabel"><option value="biaya">Biaya sekali jalan</option><option value="waktu">Waktu tempuh</option><option value="jarak">Jarak</option></select></label></div>
+        <div class="tp-tw"><table class="tp-t" data-source="desk" data-row-key="id" data-filter="var" data-param="vdesk"><thead><tr><th data-field="label">Statistik</th><th data-field="rumus">Rumus</th><th data-field="semua" data-fmt="row" data-n>Semua</th><th data-field="pribadi" data-fmt="row" data-n>Pribadi</th><th data-field="online" data-fmt="row" data-n>Online</th></tr></thead><tbody data-draw="tbl"></tbody></table></div></div>
+    </div>
+
+    <div class="st-sub" id="s23"><h3 class="tp-h3">2.3 Distribusi frekuensi (data kelompok)</h3>
+      <p class="st-p">Dengan aturan Sturges, 102 data dibagi menjadi <b class="dash-skeleton" data-draw="val" data-source="freqstat" data-field="nilai" data-where="id=biaya|K" data-fmt="int">—</b> kelas. Bentuk distribusinya terlihat jelas pada histogram: biaya <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="semua" data-where="id=biaya|bentuk" data-fmt="text">—</b> (skewness <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="semua" data-where="id=biaya|a3" data-fmt="n2">—</b>) dan <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="semua" data-where="id=biaya|runcing" data-fmt="text">—</b> (kurtosis <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="semua" data-where="id=biaya|a4" data-fmt="n2">—</b>). Waktu tempuh juga <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="semua" data-where="id=waktu|bentuk" data-fmt="text">—</b> (skewness <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="semua" data-where="id=waktu|a3" data-fmt="n2">—</b>). Artinya sebagian besar mahasiswa berbiaya dan berwaktu tempuh rendah, dengan ekor panjang ke nilai besar.</p>
+      <div class="tp-row"><label class="tp-ctl">Variabel
+        <select class="dash-select tp-param" data-param="vfreq" aria-label="Variabel distribusi"><option value="biaya">Biaya sekali jalan</option><option value="waktu">Waktu tempuh</option><option value="jarak">Jarak</option></select></label></div>
+      <div class="tp-tw"><table class="tp-t" data-source="freq" data-row-key="id" data-filter="var" data-param="vfreq"><thead><tr><th data-field="kelas" data-fmt="int">Kelas</th><th data-field="bb" data-fmt="v" data-n>Batas bawah</th><th data-field="ba" data-fmt="v" data-n>Batas atas</th><th data-field="tb" data-fmt="v" data-n>Batas nyata bawah</th><th data-field="ta" data-fmt="v" data-n>Batas nyata atas</th><th data-field="mid" data-fmt="v" data-n>Titik tengah</th><th data-field="f" data-fmt="int" data-n>f</th><th data-field="fP" data-fmt="int" data-n>f Pribadi</th><th data-field="fO" data-fmt="int" data-n>f Online</th><th data-field="frel" data-fmt="pct" data-n>f relatif</th><th data-field="fcum" data-fmt="int" data-n>F kumulatif</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+      <div class="tp-grid2">
+        <div class="tp-card" id="hist"><h3 class="tp-h3">Histogram</h3><div class="tp-ch dash-skeleton" data-draw="ch-hist" data-source="freq"></div></div>
+        <div class="tp-card" id="hist-g"><h3 class="tp-h3">Histogram per kelompok</h3><div class="tp-ch dash-skeleton" data-draw="ch-hist" data-groups="1" data-source="freq"></div></div>
+        <div class="tp-card" id="poly"><h3 class="tp-h3">Poligon frekuensi</h3><div class="tp-ch dash-skeleton" data-draw="ch-poly" data-source="freq"></div></div>
+        <div class="tp-card" id="ogive"><h3 class="tp-h3">Ogive</h3><div class="tp-ch dash-skeleton" data-draw="ch-ogive" data-source="freq"></div></div>
+      </div>
+      <div class="tp-tw"><table class="tp-t" data-source="freqstat" data-row-key="id" data-filter="var" data-param="vfreq"><thead><tr><th data-field="label">Statistik data kelompok</th><th data-field="rumus">Rumus</th><th data-field="nilai" data-fmt="row" data-n>Nilai</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+      <p class="st-callout">Karena data tidak simetris, rata-rata sampel tidak bisa langsung dianggap berdistribusi normal. Namun kedua kelompok berukuran ≥ 30, sehingga menurut Teorema Limit Pusat distribusi rata-rata sampelnya mendekati normal. Inilah dasar memakai distribusi t dan z di Bab III.</p>
+    </div>
+  </section>
+
+  <!-- ================= BAB III ================= -->
+  <section class="st-chap" id="bab3">
+    <div class="st-chap-h"><p class="st-num">Bab III</p><h2 class="tp-h2">Statistik inferensial: dari sampel ke populasi FTUI</h2></div>
+
+    <div class="st-sub" id="s31"><h3 class="tp-h3">3.1 Estimasi parameter dan confidence interval</h3>
+      <p class="st-p">Rata-rata sampel menjadi estimasi titik rata-rata populasi. Karena σ populasi tidak diketahui, interval dibuat dengan distribusi t: x̄ ± t(α/2; n−1)·s/√n; sebagai pembanding, dibuat juga dengan distribusi z. Dengan tingkat kepercayaan yang dipilih di atas, rata-rata biaya sekali jalan populasi pengguna kendaraan pribadi diperkirakan <b class="dash-skeleton" data-draw="val" data-source="cimean" data-field="lo" data-where="id=biaya|pribadi" data-fmt="rp">—</b> – <b class="dash-skeleton" data-draw="val" data-source="cimean" data-field="hi" data-where="id=biaya|pribadi" data-fmt="rp">—</b>, sedangkan pengguna online <b class="dash-skeleton" data-draw="val" data-source="cimean" data-field="lo" data-where="id=biaya|online" data-fmt="rp">—</b> – <b class="dash-skeleton" data-draw="val" data-source="cimean" data-field="hi" data-where="id=biaya|online" data-fmt="rp">—</b>.</p>
+      <div class="tp-grid2">
+        <div class="tp-card" id="ci-biaya"><h3 class="tp-h3">Rata-rata biaya ± CI (t dan z)</h3><div class="tp-ch tp-ch-sm dash-skeleton" data-draw="ch-ci" data-var="biaya" data-source="cimean"></div></div>
+        <div class="tp-card" id="ci-waktu"><h3 class="tp-h3">Rata-rata waktu tempuh ± CI (t dan z)</h3><div class="tp-ch tp-ch-sm dash-skeleton" data-draw="ch-ci" data-var="waktu" data-source="cimean"></div></div>
+      </div>
+      <div class="tp-tw"><table class="tp-t" data-source="cimean" data-row-key="id"><thead><tr><th data-field="variabel">Variabel</th><th data-field="grup">Kelompok</th><th data-field="n" data-fmt="int" data-n>n</th><th data-field="mean" data-fmt="v" data-n>x̄</th><th data-field="sd" data-fmt="v" data-n>s</th><th data-field="se" data-fmt="v" data-n>SE</th><th data-field="tkrit" data-fmt="n4" data-n>t tabel</th><th data-field="lo" data-fmt="v" data-n>Bawah (t)</th><th data-field="hi" data-fmt="v" data-n>Atas (t)</th><th data-field="zkrit" data-fmt="n4" data-n>z tabel</th><th data-field="zlo" data-fmt="v" data-n>Bawah (z)</th><th data-field="zhi" data-fmt="v" data-n>Atas (z)</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+      <p class="st-p">Lalu seberapa besar selisihnya? Interval selisih rata-rata (Online − Pribadi) untuk biaya adalah <b class="dash-skeleton" data-draw="val" data-source="cidiff" data-field="lo" data-where="id=biaya|t pooled" data-fmt="rp">—</b> – <b class="dash-skeleton" data-draw="val" data-source="cidiff" data-field="hi" data-where="id=biaya|t pooled" data-fmt="rp">—</b> (t pooled): <b class="dash-skeleton" data-draw="val" data-source="cidiff" data-field="kesimpulan" data-where="id=biaya|t pooled" data-fmt="text">—</b>. Untuk waktu tempuh: <b class="dash-skeleton" data-draw="val" data-source="cidiff" data-field="kesimpulan" data-where="id=waktu|t Welch" data-fmt="text">—</b>.</p>
+      <div class="tp-grid2">
+        <div class="tp-card" id="cid-biaya"><h3 class="tp-h3">Selisih biaya (Online − Pribadi)</h3><p class="tp-note">Garis merah = 0.</p><div class="tp-ch tp-ch-sm dash-skeleton" data-draw="ch-cidiff" data-var="biaya" data-source="cidiff"></div></div>
+        <div class="tp-card" id="cid-waktu"><h3 class="tp-h3">Selisih waktu tempuh (Online − Pribadi)</h3><p class="tp-note">Garis merah = 0.</p><div class="tp-ch tp-ch-sm dash-skeleton" data-draw="ch-cidiff" data-var="waktu" data-source="cidiff"></div></div>
+      </div>
+      <div class="tp-card" id="ci-prop"><h3 class="tp-h3">Estimasi proporsi (distribusi z)</h3>
+        <p class="st-p">Proporsi mahasiswa FTUI yang memakai transportasi online diperkirakan <b class="dash-skeleton" data-draw="val" data-source="ciprop" data-field="lo" data-where="id=online" data-fmt="pct">—</b> – <b class="dash-skeleton" data-draw="val" data-source="ciprop" data-field="hi" data-where="id=online" data-fmt="pct">—</b>.</p>
+        <div class="tp-ch tp-ch-sm dash-skeleton" data-draw="ch-ciprop" data-source="ciprop"></div></div>
+    </div>
+
+    <div class="st-sub" id="s33"><h3 class="tp-h3">3.2 Uji hipotesis: apakah perbedaannya nyata?</h3>
+      <ol class="st-steps"><li>Rumuskan H0: μ1 = μ2 dan H1 (dua sisi μ1 ≠ μ2, atau satu sisi μ1 &lt; μ2).</li><li>Tetapkan α dan hitung x̄, s, n tiap kelompok.</li><li>Uji F kesamaan varians untuk memilih uji t pooled atau Welch.</li><li>Hitung t hitung dan z hitung, bandingkan dengan nilai tabel.</li><li>Tolak H0 bila statistik masuk daerah kritis (p &lt; α).</li></ol>
+      <p class="st-p">Untuk <b>biaya</b>, uji F menyimpulkan <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="varians" data-where="id=biaya2" data-fmt="text">—</b>; t hitung <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="tPilih" data-where="id=biaya2" data-fmt="n3">—</b> (p = <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="pPilih" data-where="id=biaya2" data-fmt="p">—</b>) dan z hitung <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="z" data-where="id=biaya2" data-fmt="n3">—</b> (p = <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="pZ" data-where="id=biaya2" data-fmt="p">—</b>). Kesimpulan: <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="kesimpulan" data-where="id=biaya2" data-fmt="text">—</b>. Uji satu sisi (Online lebih mahal): <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="decT" data-where="id=biaya1" data-fmt="text">—</b>.</p>
+      <p class="st-p">Untuk <b>waktu tempuh</b>, uji F menyimpulkan <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="varians" data-where="id=waktu2" data-fmt="text">—</b>; t hitung <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="tPilih" data-where="id=waktu2" data-fmt="n3">—</b> (p = <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="pPilih" data-where="id=waktu2" data-fmt="p">—</b>). Kesimpulan: <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="kesimpulan" data-where="id=waktu2" data-fmt="text">—</b>.</p>
+      <div class="tp-row"><label class="tp-ctl">Lihat skenario
+        <select class="dash-select tp-param" data-param="sk" aria-label="Skenario uji"><option value="biaya2">Biaya – dua sisi</option><option value="biaya1">Biaya – satu sisi (Online &gt; Pribadi)</option><option value="waktu2">Waktu – dua sisi</option></select></label></div>
+      <div class="tp-grid2">
+        <div class="tp-card" id="kurva-t"><h3 class="tp-h3">Distribusi t: posisi t hitung</h3><p class="tp-note">Area merah = daerah tolak H0.</p><div class="tp-ch dash-skeleton" data-draw="ch-curve" data-kind="t" data-source="uji"></div></div>
+        <div class="tp-card" id="kurva-z"><h3 class="tp-h3">Distribusi z: posisi z hitung</h3><p class="tp-note">Area merah = daerah tolak H0.</p><div class="tp-ch dash-skeleton" data-draw="ch-curve" data-kind="z" data-source="uji"></div></div>
+      </div>
+      <div class="tp-tw"><table class="tp-t" data-source="ujistep" data-row-key="id" data-filter="skenario" data-param="sk"><thead><tr><th data-field="label">Langkah / statistik</th><th data-field="rumus">Rumus</th><th data-field="nilai" data-fmt="row" data-n>Nilai</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+    </div>
+
+    <div class="st-sub" id="s34"><h3 class="tp-h3">3.3 Korelasi: seberapa erat jarak dengan biaya dan waktu?</h3>
+      <p class="st-p">Korelasi jarak–waktu seluruh responden r = <b class="dash-skeleton" data-draw="val" data-source="kor" data-field="r" data-where="id=jarak|waktu|semua" data-fmt="n3">—</b> (<b class="dash-skeleton" data-draw="val" data-source="kor" data-field="kekuatan" data-where="id=jarak|waktu|semua" data-fmt="text">—</b>), dan jarak–biaya r = <b class="dash-skeleton" data-draw="val" data-source="kor" data-field="r" data-where="id=jarak|biaya|semua" data-fmt="n3">—</b> (<b class="dash-skeleton" data-draw="val" data-source="kor" data-field="kekuatan" data-where="id=jarak|biaya|semua" data-fmt="text">—</b>). Pada kelompok online, hubungan jarak–biaya mencapai r = <b class="dash-skeleton" data-draw="val" data-source="kor" data-field="r" data-where="id=jarak|biaya|online" data-fmt="n3">—</b> karena tarif aplikasi dihitung langsung dari jarak. Uji t untuk H0: ρ = 0 memberi hasil di tabel.</p>
+      <div class="tp-grid2">
+        <div class="tp-card" id="sc-biaya"><h3 class="tp-h3">Jarak vs biaya</h3><div class="tp-ch dash-skeleton" data-draw="ch-scatter" data-pair="jarak|biaya" data-source="data"></div></div>
+        <div class="tp-card" id="sc-waktu"><h3 class="tp-h3">Jarak vs waktu tempuh</h3><div class="tp-ch dash-skeleton" data-draw="ch-scatter" data-pair="jarak|waktu" data-source="data"></div></div>
+      </div>
+      <div class="tp-tw"><table class="tp-t" data-source="kor" data-row-key="id"><thead><tr><th data-field="pasangan">Pasangan</th><th data-field="grup">Kelompok</th><th data-field="n" data-fmt="int" data-n>n</th><th data-field="r" data-fmt="n4" data-n>r</th><th data-field="r2" data-fmt="n4" data-n>r²</th><th data-field="t" data-fmt="n4" data-n>t hitung</th><th data-field="tk" data-fmt="n4" data-n>t tabel</th><th data-field="p" data-fmt="p" data-n>p</th><th data-field="keputusan">Keputusan</th><th data-field="kekuatan">Kekuatan</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+    </div>
+
+    <div class="st-sub" id="s35"><h3 class="tp-h3">3.4 Regresi linear: berapa tambahan biaya dan waktu per kilometer?</h3>
+      <p class="st-p">Untuk kendaraan pribadi, setiap tambahan 1 km menambah biaya sekitar <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="b1" data-where="id=M2" data-fmt="rp">—</b> dengan intersep <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="b0" data-where="id=M2" data-fmt="rp">—</b>. Untuk transportasi online, tambahannya <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="b1" data-where="id=M3" data-fmt="rp">—</b> per km di atas biaya dasar <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="b0" data-where="id=M3" data-fmt="rp">—</b> — mencerminkan tarif minimum aplikasi. Pada jarak 5 km, prediksi biaya Pribadi <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="pred5" data-where="id=M2" data-fmt="rp">—</b> dan Online <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="pred5" data-where="id=M3" data-fmt="rp">—</b>. Waktu tempuh bertambah <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="b1" data-where="id=M4" data-fmt="n2">—</b> menit per km (R² = <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="r2" data-where="id=M4" data-fmt="n3">—</b>).</p>
+      <div class="tp-tw"><table class="tp-t" data-source="reg" data-row-key="id"><thead><tr><th data-field="model">Model</th><th data-field="persamaan">Persamaan</th><th data-field="grup">Kelompok</th><th data-field="b0" data-fmt="n2" data-n>b0</th><th data-field="b1" data-fmt="n2" data-n>b1</th><th data-field="r2" data-fmt="n3" data-n>R²</th><th data-field="t1" data-fmt="n3" data-n>t hitung b1</th><th data-field="tk" data-fmt="n3" data-n>t tabel</th><th data-field="F" data-fmt="n2" data-n>F hitung</th><th data-field="Fk" data-fmt="n3" data-n>F tabel</th><th data-field="keputusanF">Uji F</th><th data-field="normal">Asumsi residual</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+      <div class="tp-row"><label class="tp-ctl">Model
+        <select class="dash-select tp-param" data-param="model" aria-label="Model regresi"><option value="M1">M1 Biaya ~ Jarak (Semua)</option><option value="M2">M2 Biaya ~ Jarak (Pribadi)</option><option value="M3">M3 Biaya ~ Jarak (Online)</option><option value="M4">M4 Waktu ~ Jarak (Semua)</option><option value="M5">M5 Waktu ~ Jarak (Pribadi)</option><option value="M6">M6 Waktu ~ Jarak (Online)</option></select></label></div>
+      <div class="tp-grid2">
+        <div class="tp-card" id="reg-fit"><h3 class="tp-h3">Data dan garis regresi</h3><div class="tp-ch dash-skeleton" data-draw="ch-reg" data-source="reg data"></div></div>
+        <div class="tp-card" id="reg-resid"><h3 class="tp-h3">Residual vs prediksi (cek asumsi)</h3><div class="tp-ch dash-skeleton" data-draw="ch-resid" data-source="reg data"></div></div>
+      </div>
+      <p class="st-callout">Residual model biaya tidak sepenuhnya normal dan makin melebar pada prediksi besar, karena data biaya miring ke kanan. Dengan n besar, koefisien regresi tetap dapat dipakai untuk menggambarkan hubungan, tetapi nilai p perlu ditafsirkan hati-hati.</p>
+    </div>
+  </section>
+
+  <!-- ================= BAB IV ================= -->
+  <section class="st-chap" id="bab4">
+    <div class="st-chap-h"><p class="st-num">Bab IV</p><h2 class="tp-h2">Kesimpulan</h2></div>
+    <ol class="st-list">
+      <li><b>Deskriptif.</b> Median biaya sekali jalan transportasi online <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="online" data-where="id=biaya|median" data-fmt="rp">—</b> vs <b class="dash-skeleton" data-draw="val" data-source="desk" data-field="pribadi" data-where="id=biaya|median" data-fmt="rp">—</b> untuk kendaraan pribadi; distribusi biaya dan waktu miring ke kanan.</li>
+      <li><b>Estimasi.</b> Interval selisih rata-rata biaya: <b class="dash-skeleton" data-draw="val" data-source="cidiff" data-field="kesimpulan" data-where="id=biaya|t pooled" data-fmt="text">—</b>; untuk waktu: <b class="dash-skeleton" data-draw="val" data-source="cidiff" data-field="kesimpulan" data-where="id=waktu|t Welch" data-fmt="text">—</b>.</li>
+      <li><b>Uji hipotesis (distribusi t dan z).</b> Biaya: <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="kesimpulan" data-where="id=biaya2" data-fmt="text">—</b>. Waktu: <b class="dash-skeleton" data-draw="val" data-source="uji" data-field="kesimpulan" data-where="id=waktu2" data-fmt="text">—</b>.</li>
+      <li><b>Korelasi &amp; regresi.</b> Jarak berhubungan <b class="dash-skeleton" data-draw="val" data-source="kor" data-field="kekuatan" data-where="id=jarak|waktu|semua" data-fmt="text">—</b> dengan waktu dan <b class="dash-skeleton" data-draw="val" data-source="kor" data-field="kekuatan" data-where="id=jarak|biaya|semua" data-fmt="text">—</b> dengan biaya; biaya per km online <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="b1" data-where="id=M3" data-fmt="rp">—</b> vs pribadi <b class="dash-skeleton" data-draw="val" data-source="reg" data-field="b1" data-where="id=M2" data-fmt="rp">—</b>.</li>
+      <li><b>Makna.</b> Transportasi online memberi waktu tempuh yang setara dengan biaya lebih tinggi. Pilihan moda lebih ditentukan oleh tempat tinggal, jarak, dan akses kendaraan daripada kecepatan.</li>
+    </ol>
+    <p class="tp-note">Keterbatasan: sampel didominasi Teknik Kimia dan angkatan 2023 (non-probability sampling); biaya kendaraan pribadi hanya biaya operasional, belum termasuk servis, pajak, atau cicilan.</p>
+  </section>
+
+  <!-- ================= LAMPIRAN ================= -->
+  <section class="st-chap" id="lampiran">
+    <div class="st-chap-h"><p class="st-num">Lampiran</p><h2 class="tp-h2">Metode dan data</h2></div>
+    <ol class="st-list"><li>Data primer Google Form (21 Nov – 5 Des 2026), 105 jawaban. Kuesioner punya bagian <em>Kendaraan Pribadi</em> (biaya operasional) dan <em>Transportasi Online</em> (tarif); kelompok ditentukan dari bagian yang diisi.</li>
+      <li>3 jawaban dikeluarkan karena tidak logis (tarif online Rp0 dengan tarif normal; salah satunya juga 1,3 menit untuk 25 km). 16 responden yang moda utamanya tidak cocok dengan bagian yang diisi tetap dipakai.</li>
+      <li>Kuartil, desil, persentil memakai posisi (n+1)p; data kelompok memakai aturan Sturges. Nama dan nomor HP responden tidak disimpan.</li></ol>
+    <div class="tp-tw"><table class="tp-t" data-source="data" data-row-key="id"><thead><tr><th data-field="id">ID</th><th data-field="kelompok">Kelompok</th><th data-field="moda">Moda</th><th data-field="tt">Tempat tinggal</th><th data-field="dept">Departemen</th><th data-field="jarak" data-fmt="n1" data-n>Jarak (km)</th><th data-field="waktu" data-fmt="n1" data-n>Waktu (menit)</th><th data-field="biaya" data-fmt="rp" data-n>Biaya</th><th data-field="frek" data-fmt="int" data-n>Hari/minggu</th><th data-field="alasan">Alasan</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+  </section>
+</div>
+
+<p class="foot">Data: survei mahasiswa FTUI, 21 Nov – 5 Des 2026 (102 responden valid). Tugas Project Kelompok Statistik &amp; Probabilitas.</p>
+</div>
+<script>window.__DATA__ = [{"id": "R001", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2024", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 3.3, "waktu": 10.0, "biaya": 6500.0, "frek": 5, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 4, "l2": 4, "l3": 4}, {"id": "R002", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 13.0, "waktu": 43.0, "biaya": 6900.0, "frek": 5, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 5, "l2": 5, "l3": 4}, {"id": "R003", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 12.0, "waktu": 25.0, "biaya": 6600.0, "frek": 3, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 5, "l3": 4}, {"id": "R004", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 5.0, "waktu": 15.0, "biaya": 1500.0, "frek": 5, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 5, "l2": 5, "l3": 5}, {"id": "R005", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 27.0, "waktu": 60.0, "biaya": 8500.0, "frek": 6, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 3, "l2": 2, "l3": 2}, {"id": "R006", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 1.0, "waktu": 5.0, "biaya": 4500.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 5, "l3": 5}, {"id": "R007", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 2.5, "waktu": 15.0, "biaya": 5000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 5, "l3": 5}, {"id": "R008", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 7.0, "waktu": 20.0, "biaya": 4100.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 5, "l3": 4}, {"id": "R009", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 1.1, "waktu": 5.0, "biaya": 3330.0, "frek": 6, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 5, "l3": 5}, {"id": "R010", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Asrama UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 1.5, "waktu": 5.0, "biaya": 3500.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 5, "l3": 4}, {"id": "R011", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 0.5, "waktu": 5.0, "biaya": 150.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 4, "l3": 4}, {"id": "R012", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 3.6, "waktu": 12.0, "biaya": 1080.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 4, "l3": 4}, {"id": "R013", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 20.0, "waktu": 45.0, "biaya": 8000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 5, "l3": 5}, {"id": "R014", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 29.0, "waktu": 120.0, "biaya": 8700.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 2, "l3": 4}, {"id": "R015", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2025", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 0.5, "waktu": 5.0, "biaya": 9000.0, "frek": 4, "promo": "-", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 5, "l2": 5, "l3": 5}, {"id": "R016", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2025", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 29.0, "waktu": 75.0, "biaya": 13000.0, "frek": 5, "promo": "-", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 2, "l2": 5, "l3": 1}, {"id": "R018", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 12.5, "waktu": 20.0, "biaya": 6600.0, "frek": 5, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 5, "l2": 5, "l3": 5}, {"id": "R019", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 2.0, "waktu": 7.0, "biaya": 3600.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 5, "l3": 5}, {"id": "R023", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 0.8, "waktu": 13.0, "biaya": 9000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 3, "l3": 3}, {"id": "R024", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 29.3, "waktu": 60.0, "biaya": 20000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 2, "l2": 2, "l3": 4}, {"id": "R025", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 11.0, "waktu": 30.0, "biaya": 58000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 2, "l2": 4, "l3": 4}, {"id": "R026", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 40.0, "waktu": 60.0, "biaya": 50000.0, "frek": 4, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 2, "l2": 4, "l3": 4}, {"id": "R027", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 6.5, "waktu": 5.0, "biaya": 9900.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 4, "l3": 4}, {"id": "R028", "jk": "Laki-laki", "dept": "Teknik Mesin", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 1.0, "waktu": 5.0, "biaya": 500.0, "frek": 6, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 3, "l2": 3, "l3": 3}, {"id": "R031", "jk": "Perempuan", "dept": "Teknik Metalurgi dan Material", "angkatan": "2026", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 11.0, "waktu": 20.0, "biaya": 3000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 5, "l3": 4}, {"id": "R032", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 0.8, "waktu": 5.0, "biaya": 3240.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 4, "l3": 5}, {"id": "R033", "jk": "Perempuan", "dept": "Teknik Sipil dan Lingkungan", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 1.2, "waktu": 5.0, "biaya": 6000.0, "frek": 4, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 4, "l3": 4}, {"id": "R034", "jk": "Laki-laki", "dept": "Teknik Elektro", "angkatan": "2026", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 12.0, "waktu": 35.0, "biaya": 8000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 4, "l3": 3}, {"id": "R035", "jk": "Laki-laki", "dept": "Teknik Sipil dan Lingkungan", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 24.0, "waktu": 45.0, "biaya": 11000.0, "frek": 3, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 4, "l3": 2}, {"id": "R036", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2022 atau lebih lama", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 5.7, "waktu": 34.0, "biaya": 3740.0, "frek": 3, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 3, "l3": 4}, {"id": "R037", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2022 atau lebih lama", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 44.8, "waktu": 44.8, "biaya": 48000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 5, "l3": 5}, {"id": "R038", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Ojek Online", "kelompok": "Pribadi", "konsisten": "Tidak", "jarak": 29.5, "waktu": 62.0, "biaya": 40000.0, "frek": 5, "promo": "-", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 2, "l2": 2, "l3": 3}, {"id": "R040", "jk": "Perempuan", "dept": "Arsitektur", "angkatan": "2024", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Mobil Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 10.0, "waktu": 30.0, "biaya": 12000.0, "frek": 6, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 4, "l3": 4}, {"id": "R042", "jk": "Laki-laki", "dept": "Teknik Elektro", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 10.1, "waktu": 25.0, "biaya": 5030.0, "frek": 4, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 5, "l3": 5}, {"id": "R043", "jk": "Laki-laki", "dept": "Teknik Industri", "angkatan": "2026", "tt": "Asrama UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 1.0, "waktu": 5.0, "biaya": 300.0, "frek": 6, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 4, "l3": 4}, {"id": "R046", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 2.0, "waktu": 5.0, "biaya": 3000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 4, "l3": 5}, {"id": "R049", "jk": "Laki-laki", "dept": "Teknik Sipil dan Lingkungan", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 1.0, "waktu": 5.0, "biaya": 3200.0, "frek": 6, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 4, "l2": 2, "l3": 3}, {"id": "R051", "jk": "Perempuan", "dept": "Teknik Sipil dan Lingkungan", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 2.7, "waktu": 20.0, "biaya": 3000.0, "frek": 5, "promo": "-", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 3, "l2": 5, "l3": 4}, {"id": "R056", "jk": "Laki-laki", "dept": "Arsitektur", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Mobil Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 32.3, "waktu": 115.0, "biaya": 41000.0, "frek": 4, "promo": "-", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 2, "l2": 3, "l3": 4}, {"id": "R057", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 39.9, "waktu": 95.0, "biaya": 13000.0, "frek": 3, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 2, "l3": 3}, {"id": "R059", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Asrama UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 1.5, "waktu": 10.0, "biaya": 2000.0, "frek": 5, "promo": "-", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 4, "l2": 4, "l3": 5}, {"id": "R066", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 6.7, "waktu": 25.0, "biaya": 4000.0, "frek": 6, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 4, "l3": 5}, {"id": "R068", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 11.0, "waktu": 40.0, "biaya": 5000.0, "frek": 6, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 4, "l2": 4, "l3": 4}, {"id": "R073", "jk": "Perempuan", "dept": "Teknik Metalurgi dan Material", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Mobil Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 34.0, "waktu": 110.0, "biaya": 42000.0, "frek": 5, "promo": "-", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 3, "l2": 1, "l3": 2}, {"id": "R074", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 6.1, "waktu": 20.0, "biaya": 4000.0, "frek": 4, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 4, "l2": 4, "l3": 4}, {"id": "R075", "jk": "Perempuan", "dept": "Teknik Metalurgi dan Material", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 8.9, "waktu": 30.0, "biaya": 4000.0, "frek": 4, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 3, "l2": 4, "l3": 4}, {"id": "R077", "jk": "Laki-laki", "dept": "Teknik Elektro", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 1.2, "waktu": 10.0, "biaya": 2000.0, "frek": 5, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 5, "l2": 5, "l3": 5}, {"id": "R078", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 7.6, "waktu": 40.0, "biaya": 4000.0, "frek": 4, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 4, "l3": 3}, {"id": "R081", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 1.6, "waktu": 10.0, "biaya": 2000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 4, "l3": 5}, {"id": "R083", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 18.3, "waktu": 55.0, "biaya": 7000.0, "frek": 4, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 4, "l3": 4}, {"id": "R085", "jk": "Perempuan", "dept": "Program Internasional", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Mobil Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 32.4, "waktu": 115.0, "biaya": 41000.0, "frek": 3, "promo": "-", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 2, "l2": 3, "l3": 4}, {"id": "R087", "jk": "Perempuan", "dept": "Teknik Elektro", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 5.4, "waktu": 15.0, "biaya": 4000.0, "frek": 5, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 5, "l3": 4}, {"id": "R093", "jk": "Perempuan", "dept": "Teknik Sipil dan Lingkungan", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 3.4, "waktu": 20.0, "biaya": 3000.0, "frek": 4, "promo": "-", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 5, "l3": 5}, {"id": "R094", "jk": "Laki-laki", "dept": "Teknik Sipil dan Lingkungan", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 7.6, "waktu": 30.0, "biaya": 4000.0, "frek": 5, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 3, "l2": 4, "l3": 3}, {"id": "R099", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 0.7, "waktu": 10.0, "biaya": 2000.0, "frek": 5, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 5, "l2": 4, "l3": 4}, {"id": "R101", "jk": "Perempuan", "dept": "Teknik Mesin", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 15.8, "waktu": 45.0, "biaya": 6000.0, "frek": 5, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 4, "l2": 3, "l3": 5}, {"id": "R103", "jk": "Perempuan", "dept": "Teknik Sipil dan Lingkungan", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 18.9, "waktu": 60.0, "biaya": 7000.0, "frek": 5, "promo": "-", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 2, "l2": 5, "l3": 3}, {"id": "R104", "jk": "Laki-laki", "dept": "Teknik Mesin", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Motor Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 20.3, "waktu": 55.0, "biaya": 8000.0, "frek": 6, "promo": "-", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 3, "l2": 5, "l3": 3}, {"id": "R105", "jk": "Perempuan", "dept": "Arsitektur", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Mobil Pribadi", "kelompok": "Pribadi", "konsisten": "Ya", "jarak": 17.4, "waktu": 70.0, "biaya": 24000.0, "frek": 4, "promo": "-", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 2, "l2": 3, "l3": 2}, {"id": "R017", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Mobil Pribadi", "kelompok": "Online", "konsisten": "Tidak", "jarak": 14.0, "waktu": 50.0, "biaya": 47000.0, "frek": 4, "promo": "Tidak", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 4, "l2": 3, "l3": 5}, {"id": "R020", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Mobil Pribadi", "kelompok": "Online", "konsisten": "Tidak", "jarak": 18.0, "waktu": 40.0, "biaya": 17000.0, "frek": 5, "promo": "Ya", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 5, "l3": 3}, {"id": "R021", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Mobil Pribadi", "kelompok": "Online", "konsisten": "Tidak", "jarak": 13.0, "waktu": 45.0, "biaya": 5000.0, "frek": 5, "promo": "Tidak", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 5, "l2": 2, "l3": 4}, {"id": "R030", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2026", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Mobil Pribadi", "kelompok": "Online", "konsisten": "Tidak", "jarak": 5.0, "waktu": 30.0, "biaya": 15000.0, "frek": 5, "promo": "Tidak", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 4, "l2": 4, "l3": 2}, {"id": "R039", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2022 atau lebih lama", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 45.0, "waktu": 65.0, "biaya": 50000.0, "frek": 5, "promo": "Tidak", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 5, "l3": 5}, {"id": "R041", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2022 atau lebih lama", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 5.8, "waktu": 30.0, "biaya": 24000.0, "frek": 3, "promo": "Tidak", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 3, "l3": 4}, {"id": "R044", "jk": "Perempuan", "dept": "Teknik Industri", "angkatan": "2025", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 3.2, "waktu": 10.0, "biaya": 7500.0, "frek": 6, "promo": "Ya", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 4, "l2": 4, "l3": 4}, {"id": "R045", "jk": "Perempuan", "dept": "Program Internasional", "angkatan": "2025", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Taksi Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 17.0, "waktu": 70.0, "biaya": 60000.0, "frek": 5, "promo": "Tidak", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 3, "l2": 3, "l3": 5}, {"id": "R048", "jk": "Perempuan", "dept": "Teknik Industri", "angkatan": "2026", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.0, "waktu": 10.0, "biaya": 9000.0, "frek": 6, "promo": "Tidak", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 4, "l2": 3, "l3": 4}, {"id": "R050", "jk": "Perempuan", "dept": "Teknik Mesin", "angkatan": "2025", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.0, "waktu": 15.0, "biaya": 7500.0, "frek": 6, "promo": "Ya", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 4, "l2": 4, "l3": 4}, {"id": "R052", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "(tidak diisi)", "kelompok": "Online", "konsisten": "Tidak diisi", "jarak": 0.8, "waktu": 15.0, "biaya": 10000.0, "frek": 3, "promo": "Tidak", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 3, "l2": 4, "l3": 4}, {"id": "R053", "jk": "Laki-laki", "dept": "Teknik Metalurgi dan Material", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 10.0, "waktu": 35.0, "biaya": 25000.0, "frek": 4, "promo": "Tidak", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 2, "l2": 4, "l3": 3}, {"id": "R054", "jk": "Laki-laki", "dept": "Teknik Mesin", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 1.2, "waktu": 15.0, "biaya": 10000.0, "frek": 6, "promo": "Tidak", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 3, "l2": 5, "l3": 4}, {"id": "R055", "jk": "Laki-laki", "dept": "Program Internasional", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Taksi Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.6, "waktu": 20.0, "biaya": 20000.0, "frek": 3, "promo": "Tidak", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 2, "l2": 4, "l3": 4}, {"id": "R058", "jk": "Perempuan", "dept": "Teknik Industri", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 5.7, "waktu": 30.0, "biaya": 14500.0, "frek": 4, "promo": "Tidak", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 2, "l2": 3, "l3": 3}, {"id": "R060", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Asrama UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 1.5, "waktu": 20.0, "biaya": 7500.0, "frek": 5, "promo": "Ya", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 3, "l2": 3, "l3": 3}, {"id": "R061", "jk": "Laki-laki", "dept": "Program Internasional", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 0.6, "waktu": 15.0, "biaya": 7500.0, "frek": 4, "promo": "Ya", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 3, "l2": 4, "l3": 3}, {"id": "R062", "jk": "Laki-laki", "dept": "Teknik Industri", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 1.1, "waktu": 15.0, "biaya": 7500.0, "frek": 5, "promo": "Ya", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 5, "l3": 5}, {"id": "R063", "jk": "Laki-laki", "dept": "Arsitektur", "angkatan": "2023", "tt": "Asrama UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.1, "waktu": 20.0, "biaya": 7500.0, "frek": 4, "promo": "Ya", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 3, "l3": 3}, {"id": "R064", "jk": "Perempuan", "dept": "Teknik Elektro", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 1.5, "waktu": 15.0, "biaya": 7500.0, "frek": 4, "promo": "Ya", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 4, "l2": 5, "l3": 5}, {"id": "R065", "jk": "Perempuan", "dept": "Teknik Metalurgi dan Material", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Taksi Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 3.0, "waktu": 20.0, "biaya": 15000.0, "frek": 5, "promo": "Ya", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 3, "l2": 4, "l3": 4}, {"id": "R067", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.2, "waktu": 20.0, "biaya": 7500.0, "frek": 4, "promo": "Ya", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 4, "l2": 3, "l3": 3}, {"id": "R069", "jk": "Perempuan", "dept": "Teknik Sipil dan Lingkungan", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.2, "waktu": 25.0, "biaya": 10000.0, "frek": 5, "promo": "Tidak", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 2, "l2": 3, "l3": 4}, {"id": "R070", "jk": "Laki-laki", "dept": "Teknik Elektro", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.7, "waktu": 25.0, "biaya": 10000.0, "frek": 4, "promo": "Tidak", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 4, "l2": 5, "l3": 5}, {"id": "R071", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 3.9, "waktu": 30.0, "biaya": 7500.0, "frek": 5, "promo": "Ya", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 3, "l2": 4, "l3": 5}, {"id": "R072", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 6.9, "waktu": 30.0, "biaya": 17500.0, "frek": 5, "promo": "Tidak", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 3, "l2": 4, "l3": 3}, {"id": "R076", "jk": "Perempuan", "dept": "Teknik Industri", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.5, "waktu": 30.0, "biaya": 7500.0, "frek": 5, "promo": "Ya", "alasan": "Lebih nyaman dan terlindungi dari cuaca (panas/hujan)", "l1": 4, "l2": 4, "l3": 4}, {"id": "R079", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 1.1, "waktu": 15.0, "biaya": 10000.0, "frek": 5, "promo": "Tidak", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 3, "l2": 3, "l3": 5}, {"id": "R080", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.4, "waktu": 20.0, "biaya": 10000.0, "frek": 5, "promo": "Tidak", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 3, "l2": 4, "l3": 5}, {"id": "R082", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 10.2, "waktu": 55.0, "biaya": 25500.0, "frek": 4, "promo": "Tidak", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 2, "l2": 3, "l3": 3}, {"id": "R084", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 8.8, "waktu": 30.0, "biaya": 16500.0, "frek": 5, "promo": "Ya", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 3, "l3": 3}, {"id": "R086", "jk": "Laki-laki", "dept": "Teknik Mesin", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 22.1, "waktu": 75.0, "biaya": 41500.0, "frek": 3, "promo": "Ya", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 4, "l3": 3}, {"id": "R088", "jk": "Perempuan", "dept": "Teknik Elektro", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.7, "waktu": 15.0, "biaya": 7500.0, "frek": 4, "promo": "Ya", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 4, "l3": 5}, {"id": "R089", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 1.8, "waktu": 20.0, "biaya": 10000.0, "frek": 3, "promo": "Tidak", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 3, "l2": 2, "l3": 3}, {"id": "R090", "jk": "Laki-laki", "dept": "Teknik Metalurgi dan Material", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 1.9, "waktu": 15.0, "biaya": 10000.0, "frek": 3, "promo": "Tidak", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 4, "l2": 4, "l3": 3}, {"id": "R091", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 8.1, "waktu": 40.0, "biaya": 15000.0, "frek": 4, "promo": "Ya", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 5, "l2": 2, "l3": 4}, {"id": "R092", "jk": "Perempuan", "dept": "Program Internasional", "angkatan": "2023", "tt": "Rumah (Depok)", "tt3": "Rumah (Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 7.4, "waktu": 40.0, "biaya": 18500.0, "frek": 5, "promo": "Tidak", "alasan": "Tidak perlu repot mencari lahan parkir di area FT UI", "l1": 3, "l2": 3, "l3": 4}, {"id": "R095", "jk": "Perempuan", "dept": "Teknik Mesin", "angkatan": "2023", "tt": "Asrama UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 0.8, "waktu": 20.0, "biaya": 7500.0, "frek": 6, "promo": "Ya", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 4, "l2": 4, "l3": 4}, {"id": "R096", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Asrama UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 0.8, "waktu": 15.0, "biaya": 10000.0, "frek": 6, "promo": "Tidak", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 4, "l2": 4, "l3": 4}, {"id": "R097", "jk": "Laki-laki", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Rumah (Luar Depok)", "tt3": "Rumah (Luar Depok)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 37.7, "waktu": 125.0, "biaya": 94500.0, "frek": 4, "promo": "Tidak", "alasan": "Biaya perjalanan harian lebih hemat", "l1": 1, "l2": 1, "l3": 1}, {"id": "R098", "jk": "Perempuan", "dept": "Teknik Kimia", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 0.7, "waktu": 15.0, "biaya": 10000.0, "frek": 4, "promo": "Tidak", "alasan": "Tidak memiliki akses kendaraan pribadi di Depok", "l1": 4, "l2": 5, "l3": 5}, {"id": "R100", "jk": "Perempuan", "dept": "Arsitektur", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Ojek Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 2.1, "waktu": 15.0, "biaya": 7500.0, "frek": 4, "promo": "Ya", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 2, "l2": 2, "l3": 4}, {"id": "R102", "jk": "Perempuan", "dept": "Teknik Industri", "angkatan": "2023", "tt": "Kos/Kontrakan sekitar UI", "tt3": "Sekitar UI (Kos/Asrama)", "moda": "Taksi Online", "kelompok": "Online", "konsisten": "Ya", "jarak": 3.0, "waktu": 25.0, "biaya": 20000.0, "frek": 4, "promo": "Tidak", "alasan": "Waktu tempuh lebih cepat dan fleksibel", "l1": 3, "l2": 3, "l3": 3}];</script>
+<script>
+// Pengganti API dashboard Claude agar halaman berjalan mandiri di browser mana pun.
+window.dash = (function () {
+  const params = { alpha: 0.05, vkat: 'tt', vdesk: 'biaya', vfreq: 'biaya', sk: 'biaya2', pair: 'jarak|biaya', model: 'M2' };
+  const sources = { survei: window.__DATA__ }, calcs = {}, draws = []; let cache = {};
+  function data(id) {
+    if (id in sources) return { status: 'ok', data: sources[id] };
+    const c = calcs[id]; if (!c) return { status: 'missing', data: [] };
+    if (!(id in cache)) { try { cache[id] = c.fn(...c.inputs.map((i) => data(i).data)); } catch (e) { console.error(id, e); return { status: 'error', data: [] }; } }
+    return { status: 'ok', data: cache[id] };
+  }
+  function render() { draws.forEach(([name, fn]) => document.querySelectorAll(`[data-draw="${name}"]`).forEach((el) => { try { fn(el); } catch (e) { console.error(name, e); } })); }
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 150); });
+  return {
+    data, render, calc: (id, o) => { calcs[id] = o; }, loader: () => {}, draw: (name, fn) => { draws.push([name, fn]); },
+    onData: (fn) => fn(), params: () => params, setParams: (o) => { Object.assign(params, o); cache = {}; render(); }, resetParams: () => {},
+    colors: ['#2E75B6', '#ED7D31', '#8C8C8C'], setLink: (id) => { try { history.replaceState(null, '', '#' + id); } catch (e) {} }, refresh: () => {}
+  };
+})();
+</script>
+<script>// Pustaka statistik halaman (fungsi distribusi & ringkasan). Dipakai oleh kalkulasi di calcs.js.
+(function () {
+  const ST = {};
+  const EPS = 3e-16, FPMIN = 1e-300;
+  ST.sum = (a) => a.reduce((s, x) => s + x, 0);
+  ST.mean = (a) => ST.sum(a) / a.length;
+  ST.sorted = (a) => [...a].sort((x, y) => x - y);
+  ST.moment = (a, k) => { const m = ST.mean(a); return ST.sum(a.map((x) => (x - m) ** k)) / a.length; };
+  ST.varP = (a) => ST.moment(a, 2);
+  ST.varS = (a) => ST.moment(a, 2) * a.length / (a.length - 1);
+  ST.sdS = (a) => Math.sqrt(ST.varS(a));
+  ST.median = (a) => { const s = ST.sorted(a), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+  // posisi (n+1)p — sama dengan QUARTILE.EXC / PERCENTILE.EXC Excel
+  ST.qexc = (a, p) => {
+    const s = ST.sorted(a), n = s.length, h = p * (n + 1);
+    if (h <= 1) return s[0]; if (h >= n) return s[n - 1];
+    const k = Math.floor(h); return s[k - 1] + (h - k) * (s[k] - s[k - 1]);
+  };
+  ST.mode = (a) => {
+    const c = new Map(); a.forEach((x) => c.set(x, (c.get(x) || 0) + 1));
+    let best = null, bc = 1; for (const x of a) { if (c.get(x) > bc) { bc = c.get(x); best = x; } }
+    return best;
+  };
+  const LC = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059,
+    12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  ST.lgamma = function lg(x) {
+    if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lg(1 - x);
+    x -= 1; let a = LC[0]; const t = x + 7.5;
+    for (let i = 1; i < 9; i++) a += LC[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+  };
+  function betacf(a, b, x) {
+    const qab = a + b, qap = a + 1, qam = a - 1; let c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < FPMIN) d = FPMIN; d = 1 / d; let h = d;
+    for (let m = 1; m <= 500; m++) {
+      const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d;
+      const del = d * c; h *= del; if (Math.abs(del - 1) < EPS) break;
+    }
+    return h;
+  }
+  ST.betai = (a, b, x) => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    const bt = Math.exp(ST.lgamma(a + b) - ST.lgamma(a) - ST.lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  };
+  function gser(a, x) { let ap = a, sum = 1 / a, del = sum; for (let i = 0; i < 1000; i++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * EPS) break; } return sum * Math.exp(-x + a * Math.log(x) - ST.lgamma(a)); }
+  function gcf(a, x) {
+    let b = x + 1 - a, c = 1 / FPMIN, d = 1 / b, h = d;
+    for (let i = 1; i < 1000; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < FPMIN) d = FPMIN; c = b + an / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < EPS) break; }
+    return Math.exp(-x + a * Math.log(x) - ST.lgamma(a)) * h;
+  }
+  ST.gammaQ = (a, x) => (x <= 0 ? 1 : x < a + 1 ? 1 - gser(a, x) : gcf(a, x));
+  ST.tp2 = (t, df) => ST.betai(df / 2, 0.5, df / (df + t * t));            // p-value t dua sisi
+  ST.tpdf = (t, df) => Math.exp(ST.lgamma((df + 1) / 2) - ST.lgamma(df / 2)) / Math.sqrt(df * Math.PI) * (1 + t * t / df) ** (-(df + 1) / 2);
+  ST.fsf = (F, d1, d2) => ST.betai(d2 / 2, d1 / 2, d2 / (d2 + d1 * F));     // P(F ≥ f)
+  ST.chisf = (x, k) => ST.gammaQ(k / 2, x / 2);                              // P(χ² ≥ x)
+  ST.normcdf = (z) => (z < 0 ? 0.5 * ST.gammaQ(0.5, z * z / 2) : 1 - 0.5 * ST.gammaQ(0.5, z * z / 2));
+  ST.normpdf = (z) => Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+  ST.norminv = (p) => { // Acklam
+    const a = [-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2, 1.383577518672690e2, -3.066479806614716e1, 2.506628277459239];
+    const b = [-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2, 6.680131188771972e1, -1.328068155288572e1];
+    const c = [-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+    const d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996, 3.754408661907416];
+    const pl = 0.02425; let q, r;
+    if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if (p > 1 - pl) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    q = p - 0.5; r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  };
+  const bisect = (f, lo, hi) => { for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; } return (lo + hi) / 2; };
+  ST.tinv2 = (alpha, df) => bisect((t) => ST.tp2(t, df) - alpha, 0, 1000);   // t kritis dua sisi
+  ST.chiinv = (alpha, k) => bisect((x) => ST.chisf(x, k) - alpha, 0, 2000);  // χ² kritis
+  ST.ranks = (a) => {
+    const idx = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]); const r = new Array(a.length);
+    for (let i = 0; i < idx.length;) { let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++; const av = (i + j + 2) / 2; for (let k = i; k <= j; k++) r[idx[k][1]] = av; i = j + 1; }
+    return r;
+  };
+  ST.correl = (x, y) => { const mx = ST.mean(x), my = ST.mean(y); let sxy = 0, sxx = 0, syy = 0; x.forEach((xi, i) => { sxy += (xi - mx) * (y[i] - my); sxx += (xi - mx) ** 2; syy += (y[i] - my) ** 2; }); return sxy / Math.sqrt(sxx * syy); };
+  ST.linreg = (x, y) => {
+    const n = x.length, mx = ST.mean(x), my = ST.mean(y); let sxx = 0, sxy = 0, syy = 0;
+    x.forEach((xi, i) => { sxx += (xi - mx) ** 2; sxy += (xi - mx) * (y[i] - my); syy += (y[i] - my) ** 2; });
+    const b1 = sxy / sxx, b0 = my - b1 * mx, fit = x.map((xi) => b0 + b1 * xi), res = y.map((yi, i) => yi - fit[i]);
+    const sse = ST.sum(res.map((e) => e * e)), see = Math.sqrt(sse / (n - 2));
+    return { n, b0, b1, fit, res, sse, sst: syy, ssr: syy - sse, r2: 1 - sse / syy, r: sxy / Math.sqrt(sxx * syy), see, se1: see / Math.sqrt(sxx), se0: see * Math.sqrt(1 / n + mx * mx / sxx) };
+  };
+  ST.jb = (e) => { const n = e.length, m2 = ST.moment(e, 2), S = ST.moment(e, 3) / m2 ** 1.5, K = ST.moment(e, 4) / m2 ** 2 - 3, JB = n / 6 * (S * S + K * K / 4); return { S, K, JB, p: ST.chisf(JB, 2) }; };
+  ST.solveInv = (A) => { // Gauss-Jordan invers
+    const n = A.length, M = A.map((r, i) => [...r, ...A.map((_, j) => (i === j ? 1 : 0))]);
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      [M[c], M[p]] = [M[p], M[c]]; const pv = M[c][c]; for (let j = 0; j < 2 * n; j++) M[c][j] /= pv;
+      for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; for (let j = 0; j < 2 * n; j++) M[r][j] -= f * M[c][j]; }
+    }
+    return M.map((r) => r.slice(n));
+  };
+  ST.ols = (X, y) => { // X tanpa kolom konstanta
+    const Z = X.map((r) => [1, ...r]), p = Z[0].length, n = Z.length;
+    const XtX = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => ST.sum(Z.map((r) => r[i] * r[j]))));
+    const Xty = Array.from({ length: p }, (_, i) => ST.sum(Z.map((r, k) => r[i] * y[k])));
+    const inv = ST.solveInv(XtX), beta = inv.map((r) => ST.sum(r.map((v, j) => v * Xty[j])));
+    const fit = Z.map((r) => ST.sum(r.map((v, j) => v * beta[j]))), res = y.map((v, i) => v - fit[i]);
+    const sse = ST.sum(res.map((e) => e * e)), my = ST.mean(y), sst = ST.sum(y.map((v) => (v - my) ** 2)), mse = sse / (n - p);
+    return { n, p, beta, se: inv.map((r, i) => Math.sqrt(r[i] * mse)), fit, res, sse, sst, r2: 1 - sse / sst, mse };
+  };
+  window.ST = ST;
+})();
+</script>
+<script>// Semua angka di halaman dihitung di sini dari dataset "survei" (102 responden valid), mengikuti sheet Excel.
+window.VARS = { jarak: { label: 'Jarak (km)', f: 'n2' }, waktu: { label: 'Waktu tempuh (menit)', f: 'n2' }, biaya: { label: 'Biaya sekali jalan (Rp)', f: 'rp' } };
+const GRUP = [['semua', null], ['pribadi', 'Pribadi'], ['online', 'Online']];
+const alphaNow = () => { const a = Number(dash.params().alpha); return a > 0 && a < 1 ? a : 0.05; };
+const finvR = (p, d1, d2) => { let lo = 0, hi = 1000; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (ST.fsf(m, d1, d2) > p) lo = m; else hi = m; } return (lo + hi) / 2; };
+
+dash.calc('data', {
+  title: 'Data responden valid', description: 'Data bersih 102 responden; jarak, waktu dan biaya diambil dari bagian kuesioner yang diisi.', inputs: ['survei'],
+  fn: (survei) => survei.map((r) => ({ ...r }))
+});
+
+dash.calc('desk', {
+  title: 'Statistik deskriptif data tunggal',
+  description: 'Ukuran pemusatan, letak, penyebaran, momen, skewness dan kurtosis (rumus makalah referensi; Q/D/P memakai posisi (n+1)p).', inputs: ['data'],
+  fn: (data) => {
+    const md = (a) => { const m = ST.mean(a); return ST.mean(a.map((x) => Math.abs(x - m))); };
+    const a3 = (a) => ST.moment(a, 3) / ST.moment(a, 2) ** 1.5, a4 = (a) => ST.moment(a, 4) / ST.moment(a, 2) ** 2;
+    const S = [
+      ['h1', 'A. Ukuran pemusatan'], ['n', 'n (banyak data)', 'COUNT', 'int', (a) => a.length], ['mean', 'Rata-rata (mean)', 'Σx / n', 'v', (a) => ST.mean(a)],
+      ['geomean', 'Mean geometrik', 'ⁿ√(x₁·…·xₙ)', 'v', (a) => Math.exp(ST.mean(a.map(Math.log)))], ['harmean', 'Mean harmonik', 'n / Σ(1/x)', 'v', (a) => a.length / ST.sum(a.map((x) => 1 / x))],
+      ['median', 'Median', 'x((n+1)/2)', 'v', (a) => ST.median(a)], ['modus', 'Modus', 'nilai tersering', 'v', (a) => ST.mode(a)],
+      ['h2', 'B. Ukuran letak'], ['q1', 'Kuartil 1 (Q1)', 'x(1(n+1)/4)', 'v', (a) => ST.qexc(a, 0.25)], ['q3', 'Kuartil 3 (Q3)', 'x(3(n+1)/4)', 'v', (a) => ST.qexc(a, 0.75)],
+      ...[1, 3, 5, 7, 9].map((d) => [`d${d}`, `Desil ${d} (D${d})`, `x(${d}(n+1)/10)`, 'v', (a) => ST.qexc(a, d / 10)]),
+      ['p10', 'Persentil 10 (P10)', 'x(10(n+1)/100)', 'v', (a) => ST.qexc(a, 0.1)], ['p90', 'Persentil 90 (P90)', 'x(90(n+1)/100)', 'v', (a) => ST.qexc(a, 0.9)],
+      ['h3', 'C. Ukuran penyebaran'], ['min', 'Minimum', 'MIN', 'v', (a) => Math.min(...a)], ['max', 'Maksimum', 'MAX', 'v', (a) => Math.max(...a)],
+      ['range', 'Jangkauan', 'maks − min', 'v', (a) => Math.max(...a) - Math.min(...a)], ['p1090', 'Jangkauan persentil 10–90', 'P90 − P10', 'v', (a) => ST.qexc(a, 0.9) - ST.qexc(a, 0.1)],
+      ['sk', 'Simpangan kuartil', '(Q3 − Q1)/2', 'v', (a) => (ST.qexc(a, 0.75) - ST.qexc(a, 0.25)) / 2], ['md', 'Simpangan rata-rata', 'Σ|x − x̄| / n', 'v', md],
+      ['vars', 'Varians sampel (s²)', 'Σ(x − x̄)² / (n − 1)', 'n2', (a) => ST.varS(a)], ['sds', 'Simpangan baku sampel (s)', '√s²', 'v', (a) => ST.sdS(a)],
+      ['cv', 'Koefisien variasi', 's / x̄', 'pct', (a) => ST.sdS(a) / ST.mean(a)],
+      ['h4', 'D. Momen, kemencengan & keruncingan'], ['m2', 'Momen pusat ke-2', 'Σ(x − x̄)² / n', 'n2', (a) => ST.moment(a, 2)], ['m3', 'Momen pusat ke-3', 'Σ(x − x̄)³ / n', 'n2', (a) => ST.moment(a, 3)],
+      ['m4', 'Momen pusat ke-4', 'Σ(x − x̄)⁴ / n', 'n2', (a) => ST.moment(a, 4)], ['a3', 'Skewness (a3)', 'm3 / m2^1,5 (0 = simetris)', 'n4', a3], ['a4', 'Kurtosis (a4)', 'm4 / m2² (3 = normal)', 'n4', a4],
+      ['bentuk', 'Bentuk distribusi', 'dari a3', 'text', (a) => (Math.abs(a3(a)) < 0.5 ? 'relatif simetris' : a3(a) > 0 ? 'miring ke kanan' : 'miring ke kiri')],
+      ['runcing', 'Keruncingan', 'dari a4', 'text', (a) => (a4(a) > 3 ? 'leptokurtik (runcing)' : a4(a) < 3 ? 'platikurtik (datar)' : 'mesokurtik')]
+    ];
+    const rows = [];
+    for (const v of Object.keys(VARS)) {
+      const vals = {}; GRUP.forEach(([g, k]) => { vals[g] = data.filter((r) => !k || r.kelompok === k).map((r) => r[v]); });
+      for (const [key, label, rumus, fmt, f] of S) rows.push(f ? { id: `${v}|${key}`, var: v, stat: key, label, rumus, fmt, semua: f(vals.semua), pribadi: f(vals.pribadi), online: f(vals.online) } : { id: `${v}|${key}`, var: v, stat: key, label, rumus: '', fmt: 'head' });
+    }
+    return rows;
+  }
+});
+
+const FREQV = { jarak: [0.1, 1], waktu: [0.1, 1], biaya: [1, 1000] };
+dash.calc('freq', {
+  title: 'Tabel distribusi frekuensi (data kelompok)', description: 'Sturges K = 1 + 3,3 log n; lebar kelas c dibulatkan ke atas; batas nyata = batas kelas ± ½ satuan data.', inputs: ['data'],
+  fn: (data) => {
+    const rows = [], n = data.length, K = Math.round(1 + 3.3 * Math.log10(n));
+    for (const [v, [u, step]] of Object.entries(FREQV)) {
+      const x = data.map((r) => r[v]), L = Math.floor(Math.min(...x) / step) * step, c = Math.ceil((Math.max(...x) - L + u) / K / step) * step; let cum = 0;
+      for (let i = 0; i < K; i++) {
+        const bb = L + i * c, ba = bb + c - u, inK = (r) => r[v] >= bb - 1e-9 && r[v] <= ba + 1e-9, f = data.filter(inK).length; cum += f;
+        rows.push({ id: `${v}|${i + 1}`, var: v, kelas: i + 1, bb, ba, tb: bb - u / 2, ta: ba + u / 2, mid: (bb + ba) / 2, f, fP: data.filter((r) => inK(r) && r.kelompok === 'Pribadi').length,
+          fO: data.filter((r) => inK(r) && r.kelompok === 'Online').length, frel: f / n, fcum: cum, fk: cum - f, c, K });
+      }
+    }
+    return rows;
+  }
+});
+dash.calc('freqstat', {
+  title: 'Statistik data kelompok', description: 'Mean = Σf·X/n; median/kuartil/desil = Tb + ((p·n − fk)/f)·c; modus = Tb + d1/(d1+d2)·c; momen dari titik tengah kelas.', inputs: ['freq'],
+  fn: (freq) => {
+    const rows = [];
+    for (const v of Object.keys(FREQV)) {
+      const t = freq.filter((r) => r.var === v), n = t.reduce((s, r) => s + r.f, 0), c = t[0].c, mean = t.reduce((s, r) => s + r.f * r.mid, 0) / n;
+      const q = (p) => { const pos = p * n, r = t[t.findIndex((x) => x.fcum >= pos)]; return r.tb + (pos - r.fk) / r.f * c; };
+      const im = t.reduce((b, r, i) => (r.f > t[b].f ? i : b), 0), d1 = t[im].f - (im > 0 ? t[im - 1].f : 0), d2 = t[im].f - (im < t.length - 1 ? t[im + 1].f : 0);
+      const mo = (k) => t.reduce((s, r) => s + r.f * (r.mid - mean) ** k, 0) / n, m2 = mo(2), s2 = m2 * n / (n - 1);
+      [['K', 'Banyak kelas K', '1 + 3,3·log n (dibulatkan)', 'int', t[0].K], ['c', 'Lebar kelas c', 'R/K dibulatkan ke atas', 'v', c], ['mean', 'Rata-rata', 'Σf·X / n', 'v', mean],
+        ['median', 'Median', 'Tb + ((n/2 − fk)/f)·c', 'v', q(0.5)], ['modus', 'Modus', 'Tb + (d1/(d1+d2))·c', 'v', t[im].tb + d1 / (d1 + d2) * c],
+        ['q1', 'Kuartil 1', 'p = 0,25', 'v', q(0.25)], ['q3', 'Kuartil 3', 'p = 0,75', 'v', q(0.75)], ['d1', 'Desil 1 = Persentil 10', 'p = 0,10', 'v', q(0.1)], ['d9', 'Desil 9 = Persentil 90', 'p = 0,90', 'v', q(0.9)],
+        ['sk', 'Simpangan kuartil', '(Q3 − Q1)/2', 'v', (q(0.75) - q(0.25)) / 2], ['md', 'Simpangan rata-rata', 'Σf|X − x̄| / n', 'v', t.reduce((s, r) => s + r.f * Math.abs(r.mid - mean), 0) / n],
+        ['vars', 'Varians sampel', 'Σf(X − x̄)² / (n − 1)', 'n2', s2], ['sds', 'Simpangan baku sampel', '√s²', 'v', Math.sqrt(s2)], ['cv', 'Koefisien variasi', 's / x̄', 'pct', Math.sqrt(s2) / mean],
+        ['a3', 'Skewness a3', 'm3 / m2^1,5', 'n4', mo(3) / m2 ** 1.5], ['a4', 'Kurtosis a4', 'm4 / m2²', 'n4', mo(4) / m2 ** 2]]
+        .forEach(([key, label, rumus, fmt, nilai]) => rows.push({ id: `${v}|${key}`, var: v, label, rumus, fmt, nilai }));
+    }
+    return rows;
+  }
+});
+
+const KATV = { kelompok: ['Pribadi', 'Online'], moda: null, tt: null, alasan: null, jk: null, angkatan: ['2022 atau lebih lama', '2023', '2024', '2025', '2026'], dept: null };
+dash.calc('kat', {
+  title: 'Frekuensi variabel kategorik', description: 'Banyak responden per kategori untuk Semua / Pribadi / Online.', inputs: ['data'],
+  fn: (data) => {
+    const rows = [];
+    for (const [v, fixed] of Object.entries(KATV)) {
+      const cnt = d3.rollup(data, (g) => g.length, (r) => r[v]), cats = fixed || [...cnt.keys()].sort((a, b) => cnt.get(b) - cnt.get(a));
+      cats.forEach((k) => { const s = data.filter((r) => r[v] === k); rows.push({ id: `${v}|${k}`, var: v, kategori: String(k), semua: s.length, persen: s.length / data.length, pribadi: s.filter((r) => r.kelompok === 'Pribadi').length, online: s.filter((r) => r.kelompok === 'Online').length }); });
+    }
+    return rows;
+  }
+});
+dash.calc('likert', {
+  title: 'Penilaian efisiensi (Likert)', description: 'L1 biaya hemat, L2 waktu konsisten, L3 jarang terlambat; 1 = sangat tidak setuju … 5 = sangat setuju.', inputs: ['data'],
+  fn: (data) => {
+    const rows = [], items = { l1: 'L1 Biaya hemat', l2: 'L2 Waktu konsisten', l3: 'L3 Jarang terlambat' };
+    for (const [it, lab] of Object.entries(items)) for (const [g, k] of GRUP.slice(1)) {
+      const a = data.filter((r) => r.kelompok === k).map((r) => r[it]), row = { id: `${it}|${g}`, butir: `${lab} – ${k}`, grup: g, n: a.length };
+      for (let s = 1; s <= 5; s++) row[`s${s}`] = a.filter((x) => x === s).length;
+      Object.assign(row, { mean: ST.mean(a), setuju: a.filter((x) => x >= 4).length / a.length }); rows.push(row);
+    }
+    return rows;
+  }
+});
+
+dash.calc('cimean', {
+  title: 'Estimasi rata-rata & confidence interval', description: 'Distribusi t: x̄ ± t(α/2; n−1)·s/√n. Distribusi z: x̄ ± z(α/2)·s/√n (n ≥ 30).', inputs: ['data'],
+  fn: (data) => {
+    const a = alphaNow(), z = ST.norminv(1 - a / 2), rows = [];
+    for (const v of ['biaya', 'waktu', 'jarak']) for (const [g, k] of GRUP) {
+      const x = data.filter((r) => !k || r.kelompok === k).map((r) => r[v]), n = x.length, m = ST.mean(x), s = ST.sdS(x), se = s / Math.sqrt(n), t = ST.tinv2(a, n - 1);
+      rows.push({ id: `${v}|${g}`, var: v, variabel: VARS[v].label, grup: k || 'Semua', n, mean: m, sd: s, se, df: n - 1, tkrit: t, lo: m - t * se, hi: m + t * se, zkrit: z, zlo: m - z * se, zhi: m + z * se });
+    }
+    return rows;
+  }
+});
+dash.calc('cidiff', {
+  title: 'CI selisih rata-rata (Online − Pribadi)', description: 'Distribusi t (pooled & Welch) dan distribusi z (sampel besar).', inputs: ['data'],
+  fn: (data) => {
+    const a = alphaNow(), rows = [];
+    for (const v of ['biaya', 'waktu']) {
+      const p = data.filter((r) => r.kelompok === 'Pribadi').map((r) => r[v]), o = data.filter((r) => r.kelompok === 'Online').map((r) => r[v]);
+      const n1 = p.length, n2 = o.length, v1 = ST.varS(p), v2 = ST.varS(o), diff = ST.mean(o) - ST.mean(p), sp = ((n1 - 1) * v1 + (n2 - 1) * v2) / (n1 + n2 - 2), A = v1 / n1, B = v2 / n2, dfW = (A + B) ** 2 / (A * A / (n1 - 1) + B * B / (n2 - 1));
+      for (const [met, se, kr, df] of [['t pooled', Math.sqrt(sp * (1 / n1 + 1 / n2)), ST.tinv2(a, n1 + n2 - 2), n1 + n2 - 2], ['t Welch', Math.sqrt(A + B), ST.tinv2(a, dfW), dfW], ['z', Math.sqrt(A + B), ST.norminv(1 - a / 2), null]]) {
+        const lo = diff - kr * se, hi = diff + kr * se;
+        rows.push({ id: `${v}|${met}`, var: v, variabel: VARS[v].label, metode: met, diff, se, df, krit: kr, lo, hi, kesimpulan: lo <= 0 && hi >= 0 ? 'Memuat 0 → tidak signifikan' : 'Tidak memuat 0 → signifikan' });
+      }
+    }
+    return rows;
+  }
+});
+dash.calc('ciprop', {
+  title: 'Estimasi proporsi (distribusi z)', description: 'p̂ ± z(α/2)·√(p̂(1−p̂)/n).', inputs: ['data'],
+  fn: (data) => {
+    const a = alphaNow(), z = ST.norminv(1 - a / 2), rows = [];
+    const add = (id, label, grup, d, cond) => { const x = d.filter(cond).length, n = d.length, p = x / n, se = Math.sqrt(p * (1 - p) / n); rows.push({ id, label, grup, x, n, p, se, lo: p - z * se, hi: p + z * se }); };
+    add('online', 'Memakai transportasi online', 'Semua', data, (r) => r.kelompok === 'Online');
+    ['Pribadi', 'Online'].forEach((g) => add(`w30|${g}`, 'Waktu tempuh ≤ 30 menit', g, data.filter((r) => r.kelompok === g), (r) => r.waktu <= 30));
+    return rows;
+  }
+});
+
+const SKEN = [['biaya2', 'biaya', 2, 'Biaya – dua sisi'], ['biaya1', 'biaya', 1, 'Biaya – satu sisi (Online > Pribadi)'], ['waktu2', 'waktu', 2, 'Waktu – dua sisi']];
+dash.calc('uji', {
+  title: 'Uji hipotesis beda rata-rata', description: 'Kelompok 1 = Pribadi, 2 = Online. Uji F (kesamaan varians), uji t pooled & Welch (distribusi t), uji z sampel besar (distribusi z).', inputs: ['data'],
+  fn: (data) => {
+    const a = alphaNow();
+    return SKEN.map(([id, v, tails, nama]) => {
+      const p = data.filter((r) => r.kelompok === 'Pribadi').map((r) => r[v]), o = data.filter((r) => r.kelompok === 'Online').map((r) => r[v]);
+      const n1 = p.length, n2 = o.length, m1 = ST.mean(p), m2 = ST.mean(o), v1 = ST.varS(p), v2 = ST.varS(o);
+      const F = v1 / v2, Flo = finvR(1 - a / 2, n1 - 1, n2 - 1), Fhi = finvR(a / 2, n1 - 1, n2 - 1), pF = 2 * Math.min(ST.fsf(F, n1 - 1, n2 - 1), 1 - ST.fsf(F, n1 - 1, n2 - 1)), beda = F < Flo || F > Fhi;
+      const pv = (t, df) => (tails === 2 ? ST.tp2(t, df) : t < 0 ? ST.tp2(t, df) / 2 : 1 - ST.tp2(t, df) / 2), kr = (df) => ST.tinv2(tails === 2 ? a : 2 * a, df);
+      const rej = (s, k) => (tails === 2 ? Math.abs(s) > k : s < -k), dec = (b) => (b ? 'Tolak H0' : 'Gagal tolak H0');
+      const sp = ((n1 - 1) * v1 + (n2 - 1) * v2) / (n1 + n2 - 2), tP = (m1 - m2) / Math.sqrt(sp * (1 / n1 + 1 / n2)), dfP = n1 + n2 - 2, tkP = kr(dfP);
+      const A = v1 / n1, B = v2 / n2, seW = Math.sqrt(A + B), tW = (m1 - m2) / seW, dfW = (A + B) ** 2 / (A * A / (n1 - 1) + B * B / (n2 - 1)), tkW = kr(dfW);
+      const z = tW, zk = ST.norminv(1 - (tails === 2 ? a / 2 : a)), pZ = tails === 2 ? 2 * ST.normcdf(-Math.abs(z)) : ST.normcdf(z);
+      const pilih = beda ? 'Welch' : 'Pooled', tPilih = beda ? tW : tP, dfPilih = beda ? dfW : dfP, tkPilih = beda ? tkW : tkP, pPilih = beda ? pv(tW, dfW) : pv(tP, dfP), decT = dec(rej(tPilih, tkPilih)), decZ = dec(rej(z, zk));
+      const sig = decT === 'Tolak H0' && decZ === 'Tolak H0';
+      return { id, var: v, tails, skenario: nama, H0: 'μ1 = μ2', H1: tails === 2 ? 'μ1 ≠ μ2' : 'μ1 < μ2', alpha: a, n1, n2, mean1: m1, mean2: m2, sd1: Math.sqrt(v1), sd2: Math.sqrt(v2),
+        F, df1: n1 - 1, df2: n2 - 1, Flo, Fhi, pF, varians: beda ? 'Varians berbeda → pakai t Welch' : 'Varians sama → pakai t pooled',
+        sp2: sp, tP, dfP, tkP, pP: pv(tP, dfP), decP: dec(rej(tP, tkP)), seW, tW, dfW, tkW, pW: pv(tW, dfW), decW: dec(rej(tW, tkW)),
+        z, zk, pZ, decZ, pilih, tPilih, dfPilih, tkPilih, pPilih, decT, status: sig ? 'signifikan' : decT === 'Tolak H0' || decZ === 'Tolak H0' ? 'tidak seragam' : 'tidak signifikan',
+        kesimpulan: sig ? 'Tolak H0: terdapat perbedaan rata-rata yang signifikan' : decT === 'Tolak H0' || decZ === 'Tolak H0' ? 'Uji t dan z tidak seragam — ikuti uji t terpilih' : 'Gagal tolak H0: tidak ada perbedaan rata-rata yang signifikan' };
+    });
+  }
+});
+dash.calc('ujistep', {
+  title: 'Langkah uji hipotesis', description: 'Rincian lima langkah uji hipotesis per skenario, diambil dari kalkulasi uji.', inputs: ['uji'],
+  fn: (uji) => {
+    const L = [['', '1. Hipotesis', ''], ['H0', 'H0', '', 'text'], ['H1', 'H1', '', 'text'], ['', '2. Taraf nyata & data', ''], ['alpha', 'α', '', 'n2'], ['n1', 'n Pribadi', '', 'int'], ['n2', 'n Online', '', 'int'],
+      ['mean1', 'x̄ Pribadi', '', 'v'], ['mean2', 'x̄ Online', '', 'v'], ['sd1', 's Pribadi', '', 'v'], ['sd2', 's Online', '', 'v'],
+      ['', '3. Uji kesamaan varians (distribusi F)', 'H0: σ1² = σ2²'], ['F', 'F hitung', 's1² / s2²', 'n4'], ['Flo', 'F tabel bawah', 'F(1 − α/2; df1, df2)', 'n4'], ['Fhi', 'F tabel atas', 'F(α/2; df1, df2)', 'n4'], ['pF', 'p-value', '', 'p'], ['varians', 'Kesimpulan', '', 'dec'],
+      ['', '4a. Uji t varians sama (pooled)', ''], ['tP', 't hitung', '(x̄1 − x̄2)/√(sp²(1/n1 + 1/n2))', 'n4'], ['dfP', 'df', 'n1 + n2 − 2', 'n2'], ['tkP', 't tabel', '', 'n4'], ['pP', 'p-value', '', 'p'], ['decP', 'Keputusan', '', 'dec'],
+      ['', '4b. Uji t varians berbeda (Welch)', ''], ['tW', 't hitung', '(x̄1 − x̄2)/√(s1²/n1 + s2²/n2)', 'n4'], ['dfW', 'df Welch-Satterthwaite', '', 'n2'], ['tkW', 't tabel', '', 'n4'], ['pW', 'p-value', '', 'p'], ['decW', 'Keputusan', '', 'dec'],
+      ['', '4c. Uji z dua sampel besar', 'n1, n2 ≥ 30'], ['z', 'z hitung', '(x̄1 − x̄2)/√(s1²/n1 + s2²/n2)', 'n4'], ['zk', 'z tabel', '', 'n4'], ['pZ', 'p-value', '', 'p'], ['decZ', 'Keputusan', '', 'dec'],
+      ['', '5. Kesimpulan', ''], ['pilih', 'Uji t yang dipakai (dari uji F)', '', 'dec'], ['decT', 'Keputusan uji t terpilih', '', 'dec'], ['kesimpulan', 'Kesimpulan akhir', '', 'dec']];
+    const rows = [];
+    uji.forEach((u) => L.forEach(([k, label, rumus, fmt], i) => rows.push({ id: `${u.id}|${i}`, skenario: u.id, var: u.var, label, rumus, fmt: k ? fmt : 'head', nilai: k ? u[k] : '' })));
+    return rows;
+  }
+});
+
+dash.calc('kor', {
+  title: 'Korelasi Pearson', description: 'r = korelasi Pearson; uji signifikansi distribusi t: t = r√(n−2)/√(1−r²), df = n − 2.', inputs: ['data'],
+  fn: (data) => {
+    const a = alphaNow(), rows = [], kek = (r) => { const x = Math.abs(r); return x < 0.2 ? 'sangat lemah' : x < 0.4 ? 'lemah' : x < 0.6 ? 'sedang' : x < 0.8 ? 'kuat' : 'sangat kuat'; };
+    for (const [x, y, lab] of [['jarak', 'biaya', 'Jarak – Biaya'], ['jarak', 'waktu', 'Jarak – Waktu']]) for (const [g, k] of GRUP) {
+      const d = data.filter((r) => !k || r.kelompok === k), n = d.length, r = ST.correl(d.map((q) => q[x]), d.map((q) => q[y])), t = r * Math.sqrt(n - 2) / Math.sqrt(1 - r * r), tk = ST.tinv2(a, n - 2);
+      rows.push({ id: `${x}|${y}|${g}`, pasangan: lab, grup: k || 'Semua', n, r, r2: r * r, t, df: n - 2, tk, p: ST.tp2(t, n - 2), keputusan: Math.abs(t) > tk ? 'Tolak H0 (signifikan)' : 'Gagal tolak H0', kekuatan: kek(r), arah: r > 0 ? 'positif' : 'negatif' });
+    }
+    return rows;
+  }
+});
+
+window.MODELS = [['M1', 'biaya', 'Semua'], ['M2', 'biaya', 'Pribadi'], ['M3', 'biaya', 'Online'], ['M4', 'waktu', 'Semua'], ['M5', 'waktu', 'Pribadi'], ['M6', 'waktu', 'Online']];
+dash.calc('reg', {
+  title: 'Regresi linear sederhana', description: 'Ŷ = b0 + b1·Jarak. Uji t koefisien (distribusi t), uji F model (distribusi F), R², prediksi, dan uji normalitas residual Jarque-Bera.', inputs: ['data'],
+  fn: (data) => {
+    const a = alphaNow();
+    return MODELS.map(([id, y, g]) => {
+      const d = data.filter((r) => g === 'Semua' || r.kelompok === g), X = d.map((r) => r.jarak), Y = d.map((r) => r[y]), m = ST.linreg(X, Y), n = m.n, df = n - 2;
+      const t1 = m.b1 / m.se1, tk = ST.tinv2(a, df), F = m.ssr / (m.sse / df), Fk = finvR(a, 1, df), jb = ST.jb(m.res);
+      return { id, model: id, persamaan: `${y === 'biaya' ? 'Biaya' : 'Waktu'} ~ Jarak`, var: y, grup: g, n, b0: m.b0, b1: m.b1, se1: m.se1, see: m.see, r: m.r, r2: m.r2, t1, df, tk, p1: ST.tp2(t1, df),
+        keputusanB1: Math.abs(t1) > tk ? 'Tolak H0: jarak berpengaruh signifikan' : 'Gagal tolak H0', lo1: m.b1 - tk * m.se1, hi1: m.b1 + tk * m.se1, F, Fk, pF: ST.fsf(F, 1, df),
+        keputusanF: F > Fk ? 'Model signifikan' : 'Model tidak signifikan', pred5: m.b0 + 5 * m.b1, pred10: m.b0 + 10 * m.b1, pJB: jb.p, normal: jb.p < a ? 'Residual tidak normal' : 'Residual normal' };
+    });
+  }
+});
+</script>
+<script>// Format angka (Indonesia) dan fungsi gambar grafik d3 yang dipakai page.js.
+(function () {
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['Rp', ''] });
+  const F = {
+    int: L.format(',.0f'), n1: L.format(',.1f'), n2: L.format(',.2f'), n3: L.format(',.3f'), n4: L.format(',.4f'),
+    rp: (v) => 'Rp' + L.format(',.0f')(v), rp2: (v) => 'Rp' + L.format(',.2f')(v), pct: L.format('.1%'), pct0: L.format('.0%'),
+    p: (v) => (v === 0 ? '< 1e-300' : v < 0.0001 ? L.format('.2e')(v).replace('e', '×10^') : L.format(',.4f')(v)),
+    si: (v) => (Math.abs(v) >= 1e6 ? L.format(',.1f')(v / 1e6) + ' jt' : Math.abs(v) >= 1e3 ? L.format(',.0f')(v / 1e3) + ' rb' : L.format(',.4~f')(v))
+  };
+  F.v = (v, key) => { const f = (window.VARS[key] || {}).f || 'n2'; return F[f](v); };
+  F.any = (v, fmt, key) => {
+    if (v === null || v === undefined || v === '') return '—';
+    if (typeof v === 'string') return v;
+    if (fmt === 'v') return F.v(v, key);
+    if (fmt === 'head' || fmt === 'text' || fmt === 'dec') return String(v);
+    return (F[fmt] || F.n4)(v);
+  };
+  window.F = F;
+
+  const CH = {};
+  CH.col = () => ({ P: dash.colors[0], O: dash.colors[1], S: dash.colors[2] || 'var(--cds-chart-muted)', bad: 'var(--cds-chart-status-critical)', muted: 'var(--cds-chart-muted)', ref: 'var(--cds-chart-reference)' });
+  CH.empty = (el, msg) => { el.replaceChildren(); el.textContent = msg || '—'; };
+  // status: true jika semua sumber siap; jika tidak, tulis placeholder/pesan
+  CH.ready = (el, ...ids) => {
+    const st = ids.map((i) => dash.data(i).status);
+    if (st.every((s) => s === 'ok')) { el.classList.remove('dash-skeleton'); return true; }
+    if (st.some((s) => s === 'loading')) { el.replaceChildren(); el.textContent = '—'; return false; }
+    el.classList.remove('dash-skeleton'); CH.empty(el, st.some((s) => s === 'error') ? 'Data gagal dimuat.' : '—'); return false;
+  };
+  CH.legend = (el, items) => {
+    const lg = document.createElement('div'); lg.className = 'tp-legend';
+    items.forEach(([name, color, kind]) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = kind === 'line' ? 'tp-sw tp-sw-line' : 'tp-sw'; sw.style.background = color; s.append(sw, document.createTextNode(name)); lg.append(s); });
+    el.append(lg);
+  };
+  CH.tip = (el) => { const t = document.createElement('div'); t.className = 'tp-tip'; t.hidden = true; el.append(t); return t; };
+  CH.showTip = (el, tip, ev, lines) => {
+    tip.replaceChildren(...lines.map((l, i) => { const d = document.createElement('div'); if (i === 0) d.className = 'tp-tip-h'; d.textContent = l; return d; }));
+    tip.hidden = false; const b = el.getBoundingClientRect(); let x = ev.clientX - b.left + 12, y = ev.clientY - b.top + 12;
+    if (x + tip.offsetWidth > b.width) x = Math.max(0, ev.clientX - b.left - tip.offsetWidth - 12);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  CH.svg = (el, h, label, m) => {
+    const w = Math.max(240, el.clientWidth || 600), svg = d3.select(el).append('svg').attr('class', 'tp-svg').attr('width', w).attr('height', h).attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img').attr('aria-label', label);
+    return { svg, w, h, m };
+  };
+  const tw = (s) => String(s).length * 6.6 + 8;
+  CH.axes = (g, x, y, W, H, o) => {
+    const xa = d3.axisBottom(x).ticks(o.xticks || Math.max(3, Math.floor(W / 80))).tickSizeOuter(0); if (o.xfmt) xa.tickFormat(o.xfmt);
+    const ya = d3.axisLeft(y).ticks(Math.max(3, Math.floor(H / 45))).tickSizeOuter(0); if (o.yfmt) ya.tickFormat(o.yfmt);
+    g.append('g').attr('class', 'tp-grid').call(d3.axisLeft(y).ticks(Math.max(3, Math.floor(H / 45))).tickSize(-W).tickFormat(''));
+    g.append('g').attr('class', 'tp-axis').attr('transform', `translate(0,${H})`).call(xa);
+    g.append('g').attr('class', 'tp-axis').call(ya);
+    if (o.xlab) g.append('text').attr('class', 'tp-axlab').attr('x', W / 2).attr('y', H + 34).attr('text-anchor', 'middle').text(o.xlab);
+    if (o.ylab) g.append('text').attr('class', 'tp-axlab').attr('transform', 'rotate(-90)').attr('x', -H / 2).attr('y', -o.ml + 14).attr('text-anchor', 'middle').text(o.ylab);
+  };
+  // grafik x-y numerik: series {name,color,type:'dot'|'line'|'area', pts:[[x,y,tipLines]]}
+  CH.xy = (el, o) => {
+    el.replaceChildren(); if (o.legend !== false) CH.legend(el, o.series.filter((s) => s.name).map((s) => [s.name, s.color, s.type === 'dot' ? 'dot' : 'line']));
+    const all = o.series.flatMap((s) => s.pts); const xd = o.xdom || d3.extent(all, (p) => p[0]); let yd = o.ydom || d3.extent(all, (p) => p[1]);
+    if (o.y0) yd = [Math.min(0, yd[0]), yd[1]];
+    const yfmt = o.yfmt || F.si, ml = Math.max(...d3.scaleLinear().domain(yd).nice().ticks(5).map((t) => tw(yfmt(t)))) + (o.ylab ? 18 : 4);
+    const H0 = o.h || 280, { svg, w } = CH.svg(el, H0, o.label || ''), m = { l: ml, r: 16, t: 8, b: o.xlab ? 44 : 26 }, W = w - m.l - m.r, H = H0 - m.t - m.b;
+    const x = d3.scaleLinear().domain(xd).nice().range([0, W]), y = d3.scaleLinear().domain(yd).nice().range([H, 0]);
+    const g = svg.append('g').attr('transform', `translate(${m.l},${m.t})`); CH.axes(g, x, y, W, H, { ...o, yfmt, ml });
+    (o.refs || []).forEach((r) => { if (r.y !== undefined) g.append('line').attr('class', 'tp-ref').attr('x1', 0).attr('x2', W).attr('y1', y(r.y)).attr('y2', y(r.y)); if (r.x !== undefined) g.append('line').attr('class', 'tp-ref').attr('y1', 0).attr('y2', H).attr('x1', x(r.x)).attr('x2', x(r.x)); });
+    const tip = CH.tip(el);
+    o.series.forEach((s) => {
+      if (s.type === 'area') g.append('path').datum(s.pts).attr('d', d3.area().x((p) => x(p[0])).y0(y(Math.max(0, y.domain()[0]))).y1((p) => y(p[1]))).style('fill', s.color).style('opacity', 0.35);
+      if (s.type === 'line' || s.type === 'area') g.append('path').datum(s.pts).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', s.width || 2).attr('stroke-dasharray', s.dash || null).attr('d', d3.line().x((p) => x(p[0])).y((p) => y(p[1])));
+      if (s.type === 'dot' || s.markers) g.append('g').selectAll('circle').data(s.pts).join('circle').attr('cx', (p) => x(p[0])).attr('cy', (p) => y(p[1])).attr('r', s.r || 4).style('fill', s.color).style('opacity', 0.8)
+        .on('mousemove', (ev, p) => CH.showTip(el, tip, ev, p[2] || [s.name, `x = ${F.n2(p[0])}`, `y = ${F.n2(p[1])}`])).on('mouseleave', () => { tip.hidden = true; });
+    });
+    return { g, x, y, W, H };
+  };
+  // grafik batang: cats [], series [{name,color,vals[]}]; o.horizontal, o.stacked, o.pct
+  CH.bars = (el, o) => {
+    el.replaceChildren(); if (o.series.length > 1 || o.legendAlways) CH.legend(el, o.series.map((s) => [s.name, s.color]));
+    const hz = !!o.horizontal, vf = o.vfmt || F.int, cats = o.cats, n = cats.length;
+    const tot = cats.map((_, i) => d3.sum(o.series, (s) => s.vals[i]));
+    let vmax = o.stacked ? (o.pct ? 1 : d3.max(tot)) : d3.max(o.series.flatMap((s) => s.vals)); if (o.refLine !== undefined) vmax = Math.max(vmax, o.refLine);
+    const vmin = Math.min(0, d3.min(o.series.flatMap((s) => s.vals)));
+    const ml = hz ? Math.min((el.clientWidth || 600) * 0.42, Math.max(...cats.map((c) => tw(c)))) : Math.max(...d3.scaleLinear().domain([vmin, vmax]).nice().ticks(5).map((t) => tw(vf(t)))) + 6;
+    const H0 = o.h || (hz ? Math.max(160, n * (o.stacked ? 30 : 22 * o.series.length + 10) + 40) : 280);
+    const { svg, w } = CH.svg(el, H0, o.label || ''), m = { l: ml, r: 18, t: 8, b: hz ? 26 : 52 }, W = w - m.l - m.r, H = H0 - m.t - m.b;
+    const band = d3.scaleBand().domain(d3.range(n)).range(hz ? [0, H] : [0, W]).padding(0.22);
+    const val = d3.scaleLinear().domain([vmin, vmax]).nice().range(hz ? [0, W] : [H, 0]);
+    const sub = d3.scaleBand().domain(d3.range(o.series.length)).range([0, band.bandwidth()]).padding(0.08);
+    const g = svg.append('g').attr('transform', `translate(${m.l},${m.t})`), tip = CH.tip(el);
+    const va = (hz ? d3.axisBottom(val) : d3.axisLeft(val)).ticks(5).tickFormat(o.pct ? F.pct0 : vf).tickSizeOuter(0);
+    g.append('g').attr('class', 'tp-grid').attr('transform', hz ? `translate(0,${H})` : null).call((hz ? d3.axisBottom(val) : d3.axisLeft(val)).ticks(5).tickSize(hz ? -H : -W).tickFormat(''));
+    g.append('g').attr('class', 'tp-axis').attr('transform', hz ? `translate(0,${H})` : null).call(va);
+    const ca = (hz ? d3.axisLeft(band) : d3.axisBottom(band)).tickFormat((i) => cats[i]).tickSizeOuter(0);
+    const cg = g.append('g').attr('class', 'tp-axis').attr('transform', hz ? null : `translate(0,${H})`).call(ca);
+    if (!hz) cg.selectAll('text').call((t) => t.each(function () { const s = this.textContent, max = Math.max(4, Math.floor(band.step() / 6.2)); if (s.length > max) this.textContent = s.slice(0, max - 1) + '…'; }));
+    else cg.selectAll('text').each(function () { const s = this.textContent, max = Math.floor(ml / 6.4); if (s.length > max) this.textContent = s.slice(0, max - 1) + '…'; });
+    o.series.forEach((s, si) => {
+      s.vals.forEach((v, i) => {
+        let a0, a1, b0, bw;
+        if (o.stacked) { const base = d3.sum(o.series.slice(0, si), (q) => q.vals[i]); const k = o.pct ? tot[i] || 1 : 1; a0 = base / k; a1 = (base + v) / k; b0 = band(i); bw = band.bandwidth(); }
+        else { a0 = 0; a1 = v; b0 = band(i) + sub(si); bw = sub.bandwidth(); }
+        const r = g.append('rect').style('fill', s.color);
+        if (hz) r.attr('x', val(Math.min(a0, a1))).attr('width', Math.abs(val(a1) - val(a0))).attr('y', b0).attr('height', bw);
+        else r.attr('x', b0).attr('width', bw).attr('y', val(Math.max(a0, a1))).attr('height', Math.abs(val(a0) - val(a1)));
+        r.on('mousemove', (ev) => CH.showTip(el, tip, ev, [cats[i], `${s.name}: ${vf(v)}${o.stacked && o.pct ? ` (${F.pct(v / (tot[i] || 1))})` : ''}`])).on('mouseleave', () => { tip.hidden = true; });
+      });
+    });
+    if (o.refLine !== undefined) { const p = val(o.refLine); g.append('line').attr('class', 'tp-ref tp-ref-bad').attr(hz ? 'x1' : 'y1', p).attr(hz ? 'x2' : 'y2', p).attr(hz ? 'y1' : 'x1', 0).attr(hz ? 'y2' : 'x2', hz ? H : W); }
+  };
+  // box plot vertikal, groups [{name,color,vals}]
+  CH.box = (el, groups, o) => {
+    el.replaceChildren(); const yf = o.yfmt || F.si, all = groups.flatMap((g) => g.vals), yd = d3.extent(all);
+    const ml = Math.max(...d3.scaleLinear().domain(yd).nice().ticks(5).map((t) => tw(yf(t)))) + 18;
+    const { svg, w } = CH.svg(el, o.h || 260, o.label || ''), m = { l: ml, r: 12, t: 8, b: 28 }, W = w - m.l - m.r, H = (o.h || 260) - m.t - m.b;
+    const x = d3.scaleBand().domain(groups.map((g) => g.name)).range([0, W]).padding(0.45), y = d3.scaleLinear().domain(yd).nice().range([H, 0]);
+    const g = svg.append('g').attr('transform', `translate(${m.l},${m.t})`); CH.axes(g, x, y, W, H, { yfmt: yf, ylab: o.ylab, ml, xticks: groups.length });
+    g.selectAll('.tp-axis').filter((_, i) => i === 0).call(d3.axisBottom(x).tickSizeOuter(0));
+    const tip = CH.tip(el);
+    groups.forEach((gr) => {
+      const q1 = ST.qexc(gr.vals, 0.25), q2 = ST.qexc(gr.vals, 0.5), q3 = ST.qexc(gr.vals, 0.75), k = 1.5 * (q3 - q1), inside = gr.vals.filter((v) => v >= q1 - k && v <= q3 + k);
+      const lo = d3.min(inside), hi = d3.max(inside), cx = x(gr.name), bw = x.bandwidth(), mid = cx + bw / 2, mean = ST.mean(gr.vals);
+      const lines = [gr.name, `Maks (pagar): ${yf(hi)}`, `Q3: ${yf(q3)}`, `Median: ${yf(q2)}`, `Q1: ${yf(q1)}`, `Min (pagar): ${yf(lo)}`, `Mean: ${yf(mean)}`, `Outlier: ${gr.vals.length - inside.length}`];
+      g.append('line').attr('x1', mid).attr('x2', mid).attr('y1', y(lo)).attr('y2', y(hi)).style('stroke', gr.color).attr('stroke-width', 1.5);
+      [lo, hi].forEach((v) => g.append('line').attr('x1', mid - bw / 4).attr('x2', mid + bw / 4).attr('y1', y(v)).attr('y2', y(v)).style('stroke', gr.color).attr('stroke-width', 1.5));
+      g.append('rect').attr('x', cx).attr('width', bw).attr('y', y(q3)).attr('height', Math.max(1, y(q1) - y(q3))).style('fill', gr.color).style('fill-opacity', 0.25).style('stroke', gr.color).attr('stroke-width', 1.5)
+        .on('mousemove', (ev) => CH.showTip(el, tip, ev, lines)).on('mouseleave', () => { tip.hidden = true; });
+      g.append('line').attr('x1', cx).attr('x2', cx + bw).attr('y1', y(q2)).attr('y2', y(q2)).style('stroke', gr.color).attr('stroke-width', 3);
+      g.append('path').attr('d', d3.symbol(d3.symbolCross, 50)()).attr('transform', `translate(${mid},${y(mean)}) rotate(45)`).style('fill', gr.color);
+      g.append('g').selectAll('circle').data(gr.vals.filter((v) => v < q1 - k || v > q3 + k)).join('circle').attr('cx', mid).attr('cy', (v) => y(v)).attr('r', 3.5).style('fill', 'none').style('stroke', gr.color)
+        .on('mousemove', (ev, v) => CH.showTip(el, tip, ev, [`${gr.name} – outlier`, yf(v)])).on('mouseleave', () => { tip.hidden = true; });
+    });
+  };
+  // dot-whisker horizontal: rows [{label, est, lo, hi, color}]
+  CH.dw = (el, rows, o) => {
+    el.replaceChildren(); const vf = o.vfmt || F.si, ml = Math.min((el.clientWidth || 600) * 0.45, Math.max(...rows.map((r) => tw(r.label))));
+    const H0 = o.h || Math.max(120, rows.length * 34 + 40), { svg, w } = CH.svg(el, H0, o.label || ''), m = { l: ml, r: 20, t: 6, b: 26 }, W = w - m.l - m.r, H = H0 - m.t - m.b;
+    let d = [d3.min(rows, (r) => r.lo), d3.max(rows, (r) => r.hi)]; if (o.zero) d = [Math.min(0, d[0]), Math.max(0, d[1])]; if (o.from0) d[0] = Math.min(0, d[0]);
+    const x = d3.scaleLinear().domain(d).nice().range([0, W]), y = d3.scaleBand().domain(rows.map((r) => r.label)).range([0, H]).padding(0.4);
+    const g = svg.append('g').attr('transform', `translate(${m.l},${m.t})`), tip = CH.tip(el);
+    g.append('g').attr('class', 'tp-grid').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(5).tickSize(-H).tickFormat(''));
+    g.append('g').attr('class', 'tp-axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat(vf).tickSizeOuter(0));
+    g.append('g').attr('class', 'tp-axis').call(d3.axisLeft(y).tickSizeOuter(0)).selectAll('text').each(function () { const s = this.textContent, max = Math.floor(ml / 6.4); if (s.length > max) this.textContent = s.slice(0, max - 1) + '…'; });
+    if (o.zero) g.append('line').attr('class', 'tp-ref tp-ref-bad').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H);
+    rows.forEach((r) => {
+      const cy = y(r.label) + y.bandwidth() / 2;
+      g.append('line').attr('x1', x(r.lo)).attr('x2', x(r.hi)).attr('y1', cy).attr('y2', cy).style('stroke', r.color).attr('stroke-width', 3);
+      [r.lo, r.hi].forEach((v) => g.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', cy - 6).attr('y2', cy + 6).style('stroke', r.color).attr('stroke-width', 2));
+      g.append('circle').attr('cx', x(r.est)).attr('cy', cy).attr('r', 6).style('fill', r.color)
+        .on('mousemove', (ev) => CH.showTip(el, tip, ev, [r.label, `Estimasi: ${vf(r.est)}`, `CI: ${vf(r.lo)} – ${vf(r.hi)}`])).on('mouseleave', () => { tip.hidden = true; });
+    });
+  };
+  window.CH = CH;
+})();
+</script>
+<script>// Navigasi bab, kontrol parameter, dan semua gambar (drawing) halaman cerita.
+(function () {
+  const DEF = { alpha: 0.05, vkat: 'tt', vdesk: 'biaya', vfreq: 'biaya', sk: 'biaya2', pair: 'jarak|biaya', model: 'M2' };
+  const P = (k) => { const v = dash.params()[k]; return v === undefined || v === null || v === '' ? DEF[k] : v; };
+  const rows = (id) => (dash.data(id).status === 'ok' ? dash.data(id).data : []);
+  const VL = (k) => (window.VARS[k] || { label: k }).label;
+
+  // ---------- navigasi bab (gulir) ----------
+  document.querySelectorAll('.st-nav a').forEach((a) => a.addEventListener('click', (ev) => {
+    const id = a.getAttribute('href').slice(1), el = document.getElementById(id); if (!el) return;
+    ev.preventDefault(); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto', block: 'start' }); dash.setLink(id);
+  }));
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 300); }
+
+  // ---------- kontrol ----------
+  document.querySelectorAll('.tp-param').forEach((sel) => {
+    const k = sel.dataset.param; sel.value = String(P(k));
+    sel.addEventListener('change', () => dash.setParams({ [k]: k === 'alpha' ? Number(sel.value) : sel.value }));
+  });
+
+  // ---------- nilai tunggal bertanda ----------
+  dash.draw('val', (el) => {
+    const src = el.dataset.source, st = dash.data(src).status;
+    if (st !== 'ok') { el.textContent = '—'; if (st !== 'loading') el.classList.remove('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const [wk, wv] = (el.dataset.where || '').split('=').map(decodeURIComponent), r = rows(src).find((x) => String(x[wk]) === wv);
+    if (!r) { el.textContent = '—'; return; }
+    let fmt = el.dataset.fmt || 'n2', key = r.var; if (fmt.startsWith('v:')) { key = fmt.slice(2); fmt = 'v'; }
+    el.textContent = F.any(r[el.dataset.field], fmt, key);
+  });
+
+  // ---------- tabel ----------
+  dash.draw('tbl', (tb) => {
+    const t = tb.closest('table'); if (!t) return; const src = t.dataset.source; tb.replaceChildren();
+    const st = dash.data(src).status;
+    if (st !== 'ok') { if (st !== 'loading') { const td = tb.insertRow().insertCell(); td.colSpan = 20; td.textContent = st === 'error' ? 'Data gagal dimuat.' : '—'; } return; }
+    const ths = [...t.querySelectorAll('thead th')], key = t.dataset.rowKey || 'id';
+    let data = rows(src); if (t.dataset.filter) data = data.filter((r) => String(r[t.dataset.filter]) === String(P(t.dataset.param)));
+    data.forEach((r) => {
+      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(String(r[key]));
+      if (r.fmt === 'head') { tr.className = 'tp-tr-head'; const td = tr.insertCell(); td.colSpan = ths.length; td.textContent = `${r.label}${r.rumus ? ' — ' + r.rumus : ''}`; return; }
+      ths.forEach((th) => {
+        const td = tr.insertCell(), f = th.dataset.field; let fmt = th.dataset.fmt || 'text', k = r.var;
+        if (fmt === 'row') fmt = r.fmt; if (fmt && fmt.startsWith('v:')) { k = fmt.slice(2); fmt = 'v'; }
+        const v = r[f]; td.textContent = F.any(v, fmt, k);
+        if (typeof v === 'number') td.className = 'tp-num';
+        if (typeof v === 'string' && /^Tolak H0|^Model signifikan|Tidak memuat 0|Varians berbeda/.test(v)) td.classList.add('tp-flag');
+      });
+    });
+  });
+
+  // ---------- grafik ----------
+  const col = () => CH.col();
+  const grp = (k) => (k === 'Pribadi' ? col().P : k === 'Online' ? col().O : col().S);
+  const varOf = (el) => { const v = el.dataset.var || ''; return v.startsWith('@') ? P(v.slice(1)) : v; };
+  const vf = (v) => (VARS[v] && VARS[v].f === 'rp' ? F.si : F.n1);
+
+  dash.draw('ch-box', (el) => {
+    if (!CH.ready(el, 'data')) return; const v = varOf(el), d = rows('data');
+    CH.box(el, ['Pribadi', 'Online'].map((k) => ({ name: k, color: grp(k), vals: d.filter((r) => r.kelompok === k).map((r) => r[v]) })), { yfmt: vf(v), ylab: VL(v), label: `Box plot ${VL(v)} per kelompok` });
+  });
+  const freqRows = () => rows('freq').filter((r) => r.var === P('vfreq'));
+  const clab = (r) => `${vf(r.var)(r.bb)}–${vf(r.var)(r.ba)}`;
+  dash.draw('ch-hist', (el) => {
+    if (!CH.ready(el, 'freq')) return; const t = freqRows(), both = !!el.dataset.groups;
+    CH.bars(el, { cats: t.map(clab), series: both ? [{ name: 'Pribadi', color: col().P, vals: t.map((r) => r.fP) }, { name: 'Online', color: col().O, vals: t.map((r) => r.fO) }] : [{ name: 'Frekuensi', color: col().S, vals: t.map((r) => r.f) }], label: 'Histogram' });
+  });
+  dash.draw('ch-poly', (el) => {
+    if (!CH.ready(el, 'freq')) return; const t = freqRows(), c = t[0].c, v = t[0].var;
+    const pts = [[t[0].mid - c, 0, ['Titik awal', '0']], ...t.map((r) => [r.mid, r.f, [`Kelas ${clab(r)}`, `Titik tengah ${F.v(r.mid, v)}`, `f = ${r.f}`]]), [t[t.length - 1].mid + c, 0, ['Titik akhir', '0']]];
+    CH.xy(el, { series: [{ name: 'Frekuensi', color: col().S, type: 'line', markers: true, pts }], legend: false, xlab: `Titik tengah kelas – ${VL(v)}`, ylab: 'Frekuensi', xfmt: vf(v), yfmt: F.int, y0: true, h: 240, label: 'Poligon frekuensi' });
+  });
+  dash.draw('ch-ogive', (el) => {
+    if (!CH.ready(el, 'freq')) return; const t = freqRows(), v = t[0].var;
+    const pts = [[t[0].tb, 0, ['Batas nyata bawah kelas 1', 'F kumulatif = 0']], ...t.map((r) => [r.ta, r.fcum, [`≤ ${F.v(r.ta, v)}`, `F kumulatif = ${r.fcum}`]])];
+    CH.xy(el, { series: [{ name: 'F kumulatif', color: col().P, type: 'line', markers: true, pts }], legend: false, xlab: `Batas nyata atas – ${VL(v)}`, ylab: 'Frekuensi kumulatif', xfmt: vf(v), yfmt: F.int, y0: true, h: 240, label: 'Ogive' });
+  });
+  dash.draw('ch-kat', (el) => {
+    if (!CH.ready(el, 'kat')) return; const t = rows('kat').filter((r) => r.var === P('vkat'));
+    CH.bars(el, { cats: t.map((r) => r.kategori), series: [{ name: 'Pribadi', color: col().P, vals: t.map((r) => r.pribadi) }, { name: 'Online', color: col().O, vals: t.map((r) => r.online) }], horizontal: true, stacked: true, label: 'Frekuensi kategori' });
+  });
+  dash.draw('ch-likert', (el) => {
+    if (!CH.ready(el, 'likert')) return; const t = rows('likert'), pal = ['#c0392b', '#e8a07a', '#d9d9d9', '#7fb3d8', '#2e75b6'];
+    CH.bars(el, { cats: t.map((r) => r.butir), series: [1, 2, 3, 4, 5].map((s) => ({ name: `Skor ${s}`, color: pal[s - 1], vals: t.map((r) => r[`s${s}`]) })), horizontal: true, stacked: true, pct: true, label: 'Distribusi jawaban Likert' });
+  });
+  dash.draw('ch-ci', (el) => {
+    if (!CH.ready(el, 'cimean')) return; const v = el.dataset.var, t = rows('cimean').filter((r) => r.var === v);
+    CH.dw(el, t.flatMap((r) => [{ label: `${r.grup} (t)`, est: r.mean, lo: r.lo, hi: r.hi, color: grp(r.grup) }, { label: `${r.grup} (z)`, est: r.mean, lo: r.zlo, hi: r.zhi, color: grp(r.grup) }]), { vfmt: vf(v), label: `Rata-rata ${VL(v)} dengan CI` });
+  });
+  dash.draw('ch-cidiff', (el) => {
+    if (!CH.ready(el, 'cidiff')) return; const v = el.dataset.var, t = rows('cidiff').filter((r) => r.var === v);
+    CH.dw(el, t.map((r) => ({ label: r.metode, est: r.diff, lo: r.lo, hi: r.hi, color: col().S })), { zero: true, vfmt: vf(v), label: `Selisih rata-rata ${VL(v)}` });
+  });
+  dash.draw('ch-ciprop', (el) => {
+    if (!CH.ready(el, 'ciprop')) return;
+    CH.dw(el, rows('ciprop').map((r) => ({ label: `${r.label} (${r.grup})`, est: r.p, lo: r.lo, hi: r.hi, color: grp(r.grup) })), { vfmt: F.pct0, from0: true, label: 'Proporsi dengan CI' });
+  });
+  dash.draw('ch-curve', (el) => {
+    if (!CH.ready(el, 'uji')) return; const u = rows('uji').find((r) => r.id === P('sk')); if (!u) return CH.empty(el);
+    const isT = el.dataset.kind === 't', df = u.dfPilih, stat = isT ? u.tPilih : u.z, crit = isT ? u.tkPilih : u.zk, pdf = (x) => (isT ? ST.tpdf(x, df) : ST.normpdf(x));
+    const lim = Math.max(4, Math.min(8, Math.abs(stat) + 0.8)), xs = d3.range(-lim, lim + 1e-9, lim / 100), tail = (a, b) => d3.range(a, b + 1e-9, (b - a) / 40).map((x) => [x, pdf(x)]);
+    const series = [{ name: 'Daerah tolak H0', color: col().bad, type: 'area', pts: tail(-lim, -crit) }];
+    if (u.tails === 2) series.push({ name: '', color: col().bad, type: 'area', pts: tail(crit, lim) });
+    series.push({ name: isT ? `Distribusi t (df = ${F.n1(df)})` : 'Distribusi normal baku z', color: 'var(--color-fg-muted)', type: 'line', pts: xs.map((x) => [x, pdf(x)]) });
+    series.push({ name: `${isT ? 't' : 'z'} hitung = ${F.n3(stat)}`, color: col().P, type: 'line', width: 3, markers: true, pts: [[stat, 0, [`${isT ? 't' : 'z'} hitung`, F.n4(stat)]], [stat, 0.42, [`${isT ? 't' : 'z'} hitung`, F.n4(stat)]]] });
+    CH.xy(el, { series, xdom: [-lim, lim], ydom: [0, 0.45], xfmt: F.n1, yfmt: F.n2, xlab: isT ? `t (${u.pilih === 'Welch' ? 'Welch' : 'pooled'})` : 'z', ylab: 'Densitas', refs: u.tails === 2 ? [{ x: -crit }, { x: crit }] : [{ x: -crit }], h: 250, label: `Kurva ${isT ? 't' : 'z'} dan daerah kritis` });
+  });
+  dash.draw('ch-scatter', (el) => {
+    if (!CH.ready(el, 'data')) return; const [xv, yv] = String(el.dataset.pair || P('pair')).split('|'), d = rows('data'), series = [];
+    ['Pribadi', 'Online'].forEach((k) => {
+      const s = d.filter((r) => r.kelompok === k), m = ST.linreg(s.map((r) => r[xv]), s.map((r) => r[yv])), xr = d3.extent(s, (r) => r[xv]);
+      series.push({ name: k, color: grp(k), type: 'dot', pts: s.map((r) => [r[xv], r[yv], [`${r.id} – ${k} (${r.moda})`, `${VL(xv)}: ${F.v(r[xv], xv)}`, `${VL(yv)}: ${F.v(r[yv], yv)}`]]) });
+      series.push({ name: `Garis regresi ${k}`, color: grp(k), type: 'line', pts: xr.map((x) => [x, m.b0 + m.b1 * x]) });
+    });
+    CH.xy(el, { series, xlab: VL(xv), ylab: VL(yv), xfmt: vf(xv), yfmt: vf(yv), h: 300, label: `Scatter ${VL(xv)} vs ${VL(yv)}` });
+  });
+  const regData = () => {
+    const m = rows('reg').find((r) => r.id === P('model')); if (!m) return null;
+    return { m, pts: rows('data').filter((r) => m.grup === 'Semua' || r.kelompok === m.grup).map((r) => ({ r, x: r.jarak, y: r[m.var] })) };
+  };
+  dash.draw('ch-reg', (el) => {
+    if (!CH.ready(el, 'reg', 'data')) return; const R = regData(); if (!R) return CH.empty(el); const { m, pts } = R, xr = d3.extent(pts, (p) => p.x);
+    CH.xy(el, { series: [{ name: `Data (${m.grup})`, color: grp(m.grup), type: 'dot', pts: pts.map((p) => [p.x, p.y, [`${p.r.id} (${p.r.kelompok})`, `Jarak ${F.n1(p.x)} km`, `Y = ${F.v(p.y, m.var)}`, `Ŷ = ${F.v(m.b0 + m.b1 * p.x, m.var)}`]]) },
+      { name: `Ŷ = ${F.n2(m.b0)} + ${F.n2(m.b1)}·Jarak`, color: 'var(--color-fg)', type: 'line', pts: xr.map((x) => [x, m.b0 + m.b1 * x]) }],
+      xlab: 'Jarak (km)', ylab: VL(m.var), xfmt: F.int, yfmt: vf(m.var), h: 280, label: `Regresi ${m.model}` });
+  });
+  dash.draw('ch-resid', (el) => {
+    if (!CH.ready(el, 'reg', 'data')) return; const R = regData(); if (!R) return CH.empty(el); const { m, pts } = R;
+    CH.xy(el, { series: [{ name: 'Residual', color: grp(m.grup), type: 'dot', pts: pts.map((p) => { const f = m.b0 + m.b1 * p.x; return [f, p.y - f, [p.r.id, `Ŷ = ${F.v(f, m.var)}`, `e = ${F.v(p.y - f, m.var)}`]]; }) }], legend: false, refs: [{ y: 0 }],
+      xlab: 'Nilai prediksi Ŷ', ylab: 'Residual e = Y − Ŷ', xfmt: vf(m.var), yfmt: vf(m.var), h: 280, label: 'Plot residual vs prediksi' });
+  });
+})();
+</script>
+<script>dash.render();</script>
+</body>
+</html>
